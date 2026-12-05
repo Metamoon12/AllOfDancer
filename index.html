@@ -2,11 +2,16 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<meta name="theme-color" content="#050505">
 
 <title>AllOfDancer</title>
 
 <style>
+
+/* RESET */
+
 * {
     margin: 0;
     padding: 0;
@@ -15,6 +20,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 85px;
 }
 
 body {
@@ -31,13 +37,18 @@ header {
     left: 0;
     width: 100%;
     height: 80px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     padding: 0 6%;
+
     z-index: 100;
+
     background: rgba(0,0,0,0.55);
     backdrop-filter: blur(10px);
+
     border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
@@ -50,6 +61,8 @@ header {
 .logo span {
     color: #ff3c00;
 }
+
+/* PC NAV */
 
 nav {
     display: flex;
@@ -67,10 +80,44 @@ nav a:hover {
     color: #ff3c00;
 }
 
+/* MOBILE MENU BUTTON */
+
+.menu-toggle {
+    display: none;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid rgba(255,255,255,0.15);
+    background: transparent;
+
+    border-radius: 5px;
+
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    gap: 6px;
+
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+
+    width: 21px;
+    height: 2px;
+
+    background: white;
+
+    transition: 0.3s;
+}
+
 /* HERO */
 
 .hero {
     min-height: 100vh;
+
     position: relative;
     overflow: hidden;
 
@@ -93,12 +140,13 @@ nav a:hover {
         );
 }
 
-/* 핀조명 */
+/* SPOTLIGHT */
 
 .spotlight {
     position: absolute;
     top: -20%;
     left: 50%;
+
     transform: translateX(-50%);
 
     width: 500px;
@@ -126,6 +174,7 @@ nav a:hover {
 .hero-content {
     position: relative;
     z-index: 2;
+
     text-align: center;
     padding: 20px;
 }
@@ -133,12 +182,15 @@ nav a:hover {
 .small-title {
     font-size: 13px;
     letter-spacing: 6px;
+
     color: #ff3c00;
+
     margin-bottom: 25px;
 }
 
 .hero h1 {
     font-size: clamp(60px, 11vw, 150px);
+
     font-weight: 900;
     letter-spacing: -8px;
     line-height: 0.85;
@@ -151,25 +203,36 @@ nav a:hover {
 
 .hero p {
     margin-top: 35px;
+
     color: #aaa;
+
     font-size: 17px;
     line-height: 1.7;
 }
 
+/* BUTTONS */
+
 .buttons {
     margin-top: 40px;
+
     display: flex;
     justify-content: center;
+
     gap: 15px;
 }
 
 .btn {
     padding: 15px 30px;
+
     border-radius: 4px;
+
     text-decoration: none;
     font-weight: bold;
     font-size: 14px;
+
     transition: 0.3s;
+
+    text-align: center;
 }
 
 .btn-main {
@@ -200,6 +263,7 @@ section {
 .section-title {
     font-size: 42px;
     font-weight: 900;
+
     margin-bottom: 15px;
 }
 
@@ -212,16 +276,26 @@ section {
 
 .cards {
     display: grid;
+
     grid-template-columns: repeat(3, 1fr);
+
     gap: 20px;
 }
 
 .card {
+    display: block;
+
     background: #111;
     border: 1px solid #222;
+
     padding: 40px 30px;
+
     min-height: 240px;
+
     transition: 0.3s;
+
+    color: inherit;
+    text-decoration: none;
 }
 
 .card:hover {
@@ -231,6 +305,7 @@ section {
 
 .card-number {
     color: #ff3c00;
+
     font-size: 13px;
     margin-bottom: 30px;
 }
@@ -257,12 +332,14 @@ section {
 
 .about h2 {
     font-size: clamp(40px, 6vw, 80px);
+
     line-height: 1;
     margin-bottom: 30px;
 }
 
 .about p {
     color: #999;
+
     font-size: 18px;
     line-height: 1.9;
 }
@@ -271,56 +348,279 @@ section {
 
 footer {
     padding: 40px 8%;
+
     border-top: 1px solid #222;
+
     color: #555;
     font-size: 13px;
+
     display: flex;
     justify-content: space-between;
+}
+
+/* TABLET */
+
+@media (min-width: 769px) and (max-width: 1000px) {
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
 }
 
 /* MOBILE */
 
 @media (max-width: 768px) {
 
+    /* HEADER */
+
     header {
         height: 65px;
         padding: 0 5%;
     }
 
-    nav {
+    .logo {
+        font-size: 21px;
+    }
+
+    /* HIDE PC MENU */
+
+    .desktop-nav {
         display: none;
     }
 
-    .hero h1 {
-        letter-spacing: -4px;
+    /* HAMBURGER */
+
+    .menu-toggle {
+        display: flex;
     }
 
-    .hero p {
+    /* MOBILE NAV */
+
+    .mobile-nav {
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+
+        display: none;
+
+        flex-direction: column;
+        gap: 0;
+
+        padding: 10px 5% 15px;
+
+        background: rgba(5,5,5,0.97);
+        backdrop-filter: blur(15px);
+
+        border-bottom: 1px solid #222;
+    }
+
+    .mobile-nav.is-open {
+        display: flex;
+    }
+
+    .mobile-nav a {
+        padding: 16px 5px;
+
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+
         font-size: 14px;
     }
 
+    /* HERO */
+
+    .hero {
+        min-height: 100vh;
+        min-height: 100svh;
+
+        padding: 65px 15px 30px;
+    }
+
+    .spotlight {
+        width: 85vw;
+        max-width: 400px;
+
+        height: 750px;
+
+        top: -15%;
+
+        filter: blur(18px);
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 600px;
+    }
+
+    .small-title {
+        font-size: 10px;
+        letter-spacing: 3px;
+
+        margin-bottom: 22px;
+    }
+
+    .hero h1 {
+        font-size: clamp(54px, 15vw, 96px);
+
+        letter-spacing: -0.06em;
+        line-height: 0.9;
+    }
+
+    .hero h1 span {
+        -webkit-text-stroke: 1.5px white;
+    }
+
+    .hero p {
+        margin-top: 28px;
+
+        font-size: clamp(13px, 3.8vw, 16px);
+        line-height: 1.8;
+    }
+
+    /* BUTTONS */
+
     .buttons {
         flex-direction: column;
+
+        align-items: center;
+
+        gap: 12px;
+        margin-top: 32px;
     }
 
     .btn {
-        width: 220px;
-        margin: auto;
+        width: min(100%, 280px);
+
+        min-height: 50px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 14px 20px;
     }
+
+    /* SECTION */
+
+    section {
+        padding: 85px 6%;
+    }
+
+    .section-title {
+        font-size: clamp(28px, 8vw, 38px);
+        line-height: 1.1;
+    }
+
+    .section-sub {
+        font-size: 14px;
+        line-height: 1.6;
+
+        margin-bottom: 35px;
+    }
+
+    /* CARDS */
 
     .cards {
         grid-template-columns: 1fr;
+        gap: 14px;
     }
 
-    section {
-        padding: 80px 7%;
+    .card {
+        padding: 30px 24px;
+        min-height: unset;
     }
+
+    .card-number {
+        margin-bottom: 20px;
+    }
+
+    .card h3 {
+        font-size: 22px;
+    }
+
+    .card p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    /* ABOUT */
+
+    .about h2 {
+        font-size: clamp(42px, 12vw, 64px);
+
+        line-height: 1;
+        margin-bottom: 25px;
+    }
+
+    .about p {
+        font-size: 15px;
+        line-height: 1.9;
+    }
+
+    /* FOOTER */
 
     footer {
+        padding: 30px 6%;
+
         flex-direction: column;
         gap: 10px;
+
+        font-size: 11px;
     }
+
 }
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+    .hero h1 {
+        font-size: 50px;
+    }
+
+    .small-title {
+        letter-spacing: 2px;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+}
+
+/* TOUCH DEVICE */
+
+@media (hover: none) {
+
+    .card:hover {
+        transform: none;
+    }
+
+    .btn-main:hover {
+        transform: none;
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
 </style>
 </head>
 
@@ -333,17 +633,51 @@ footer {
         AllOf<span>Dancer</span>
     </div>
 
-    <nav>
+    <!-- PC MENU -->
+
+    <nav class="desktop-nav">
+
         <a href="#about">ABOUT</a>
         <a href="#dancers">DANCERS</a>
         <a href="#projects">PROJECTS</a>
         <a href="#contact">CONTACT</a>
+
+    </nav>
+
+    <!-- MOBILE MENU BUTTON -->
+
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="메뉴 열기"
+        aria-expanded="false"
+        aria-controls="mobileNav"
+        type="button"
+    >
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+    <!-- MOBILE MENU -->
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴">
+
+        <a href="#about">ABOUT</a>
+        <a href="#dancers">DANCERS</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#contact">CONTACT</a>
+
     </nav>
 
 </header>
 
 
 <main>
+
+<!-- HERO -->
 
 <section class="hero">
 
@@ -382,6 +716,8 @@ footer {
 </section>
 
 
+<!-- DANCERS -->
+
 <section id="dancers">
 
     <div class="section-title">
@@ -394,40 +730,62 @@ footer {
 
     <div class="cards">
 
-<a href="dancers.html" class="card dancer-card">
-    <div class="card-number">01 / DANCER</div>
-    <h3>댄서 찾기</h3>
-    <p>
-        장르와 스타일에 맞는
-        다양한 댄서들의 프로필을
-        찾아보세요.
-    </p>
-</a>
+        <a href="dancers.html" class="card dancer-card">
+
+            <div class="card-number">
+                01 / DANCER
+            </div>
+
+            <h3>댄서 찾기</h3>
+
+            <p>
+                장르와 스타일에 맞는
+                다양한 댄서들의 프로필을
+                찾아보세요.
+            </p>
+
+        </a>
+
 
         <div class="card">
-            <div class="card-number">02 / CHOREOGRAPHER</div>
+
+            <div class="card-number">
+                02 / CHOREOGRAPHER
+            </div>
+
             <h3>안무가 찾기</h3>
+
             <p>
                 자신만의 스타일을 가진
                 안무가와 새로운 프로젝트를
                 시작해보세요.
             </p>
+
         </div>
 
+
         <div class="card">
-            <div class="card-number">03 / PROJECT</div>
+
+            <div class="card-number">
+                03 / PROJECT
+            </div>
+
             <h3>프로젝트 찾기</h3>
+
             <p>
                 공연, 영상, 광고 등
                 다양한 댄스 프로젝트를
                 확인해보세요.
             </p>
+
         </div>
 
     </div>
 
 </section>
 
+
+<!-- ABOUT -->
 
 <section class="about" id="about">
 
@@ -447,7 +805,9 @@ footer {
             AllOfDancer는 댄서와 안무가,
             그리고 댄스를 필요로 하는 사람들을
             하나의 공간에서 연결하는 플랫폼을 목표로 합니다.
+
             <br><br>
+
             자신의 춤을 세상에 보여주고,
             새로운 사람을 만나고,
             새로운 기회를 발견할 수 있는 공간.
@@ -457,6 +817,8 @@ footer {
 
 </section>
 
+
+<!-- PROJECTS -->
 
 <section id="projects">
 
@@ -471,30 +833,50 @@ footer {
     <div class="cards">
 
         <div class="card">
-            <div class="card-number">PROJECT 01</div>
+
+            <div class="card-number">
+                PROJECT 01
+            </div>
+
             <h3>PERFORMANCE</h3>
+
             <p>
                 공연 및 무대 퍼포먼스
                 프로젝트를 위한 댄서 모집
             </p>
+
         </div>
 
+
         <div class="card">
-            <div class="card-number">PROJECT 02</div>
+
+            <div class="card-number">
+                PROJECT 02
+            </div>
+
             <h3>VIDEO</h3>
+
             <p>
                 뮤직비디오, 콘텐츠 및
                 영상 촬영 프로젝트
             </p>
+
         </div>
 
+
         <div class="card">
-            <div class="card-number">PROJECT 03</div>
+
+            <div class="card-number">
+                PROJECT 03
+            </div>
+
             <h3>CLASS</h3>
+
             <p>
                 새로운 클래스와
                 댄스 교육 프로그램
             </p>
+
         </div>
 
     </div>
@@ -503,6 +885,8 @@ footer {
 
 </main>
 
+
+<!-- FOOTER -->
 
 <footer id="contact">
 
@@ -515,6 +899,65 @@ footer {
     </div>
 
 </footer>
+
+
+<!-- MOBILE MENU SCRIPT -->
+
+<script>
+
+const menuToggle = document.getElementById("menuToggle");
+const mobileNav = document.getElementById("mobileNav");
+
+menuToggle.addEventListener("click", function() {
+
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+
+    menuToggle.setAttribute("aria-expanded", !isOpen);
+
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "메뉴 열기" : "메뉴 닫기"
+    );
+
+    mobileNav.classList.toggle("is-open", !isOpen);
+
+});
+
+
+// 메뉴 클릭 시 자동 닫기
+
+mobileNav.querySelectorAll("a").forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        mobileNav.classList.remove("is-open");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.setAttribute("aria-label", "메뉴 열기");
+
+    });
+
+});
+
+
+// PC 화면으로 전환되면 모바일 메뉴 닫기
+
+window.addEventListener("resize", function() {
+
+    if (window.innerWidth > 768) {
+
+        mobileNav.classList.remove("is-open");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.setAttribute("aria-label", "메뉴 열기");
+
+    }
+
+});
+
+</script>
 
 </body>
 </html>
