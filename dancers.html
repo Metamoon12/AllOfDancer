@@ -998,32 +998,14 @@ html, body {
     }
 
 
- /* GENRE GRID */
+/* GENRE GRID */
 
 .genre-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
     width: 100%;
 }
-/* MOBILE GENRE TEXT OPTIMIZATION */
 
-.genre {
-    padding: 20px 5px;
-    min-width: 0;
-}
-
-.genre h3 {
-    font-size: clamp(8px, 2.5vw, 10px);
-    letter-spacing: -0.5px;
-    white-space: nowrap;
-    text-align: center;
-}
-
-.genre-number {
-    font-size: 9px;
-    margin-bottom: 12px;
-}
-    
     .genre {
         min-width: 0;
         padding: 22px 14px;
@@ -1048,8 +1030,6 @@ html, body {
     }
 
 
-  /* PROFILE GRID */
-
 /* PROFILE GRID */
 
 .profile-grid {
@@ -1058,49 +1038,46 @@ html, body {
     width: 100%;
 }
 
+/* PROFILE INFO */
+
 .profile-info {
-
-    padding: 7px 5px;
-
+    padding: 10px 7px;
 }
+
+/* DANCER NAME */
 
 .profile-info h3 {
-
-    font-size: 10px;
-
-    margin-bottom: 4px;
-
+    font-size: 13px;
+    margin-bottom: 5px;
 }
+
+/* REAL NAME */
 
 .profile-real-name {
-
-    font-size: 8px;
-
+    font-size: 10px;
 }
+
+/* AGE */
 
 .profile-age {
-
-    font-size: 8px;
-
+    font-size: 10px;
 }
+
+/* GENRE */
 
 .profile-genre {
-
-    font-size: 7px;
-
+    font-size: 9px;
     letter-spacing: 0;
-
 }
+
+/* SUB GENRE & LOCATION */
 
 .profile-subgenre,
 .profile-location {
-
-    font-size: 7px;
-
+    font-size: 9px;
     letter-spacing: 0;
-
+    line-height: 1.5;
 }
-
 .profile-info > div {
 
     white-space: nowrap;
