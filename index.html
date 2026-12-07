@@ -157,10 +157,17 @@ nav a:hover {
 
     background: linear-gradient(
         180deg,
-        rgba(255,255,255,0.45) 0%,
-        rgba(255,255,255,0.24) 25%,
-        rgba(255,255,255,0.10) 60%,
-        transparent 100%
+        rgba(255,255,255,0.95) 0%,
+        rgba(255,255,255,0.75) 25%,
+        rgba(255,255,255,0.40) 60%,
+        rgba(255,255,255,0.05) 100%
+    );
+
+    -webkit-clip-path: polygon(
+        40% 0,
+        60% 0,
+        100% 100%,
+        0 100%
     );
 
     clip-path: polygon(
@@ -170,9 +177,8 @@ nav a:hover {
         0 100%
     );
 
-    /* 삼성 인터넷 호환성 */
     filter: none;
-    opacity: 1.0;
+    opacity: 1;
     mix-blend-mode: normal;
 }
 /* HERO CONTENT */
