@@ -142,8 +142,6 @@ nav a:hover {
 
 /* SPOTLIGHT */
 
-/* SPOTLIGHT */
-
 .spotlight {
     position: absolute;
     top: -8%;
@@ -159,9 +157,9 @@ nav a:hover {
 
     background: linear-gradient(
         180deg,
-        rgba(255,255,255,0.38) 0%,
-        rgba(255,255,255,0.20) 25%,
-        rgba(255,255,255,0.08) 60%,
+        rgba(255,255,255,0.45) 0%,
+        rgba(255,255,255,0.24) 25%,
+        rgba(255,255,255,0.10) 60%,
         transparent 100%
     );
 
@@ -172,9 +170,10 @@ nav a:hover {
         0 100%
     );
 
-    filter: blur(20px);
-    opacity: 0.85;
-    mix-blend-mode: screen;
+    /* 삼성 인터넷 호환성 */
+    filter: none;
+    opacity: 0.95;
+    mix-blend-mode: normal;
 }
 /* HERO CONTENT */
 
