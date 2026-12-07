@@ -69,8 +69,16 @@ header {
     font-size: 24px;
     font-weight: 900;
     letter-spacing: -1px;
-}
 
+    color: white;
+    text-decoration: none;
+
+    display: inline-flex;
+    align-items: center;
+
+    cursor: pointer;
+    white-space: nowrap;
+}
 .logo span {
     color: #ff3c00;
 }
@@ -687,10 +695,9 @@ footer {
 
 <header>
 
-    <div class="logo">
+    <a href="/" class="logo" aria-label="AllOfDancer 홈으로 이동">
         AllOf<span>Dancer</span>
-    </div>
-
+    </a>
     <!-- PC MENU -->
 
     <nav class="desktop-nav">
