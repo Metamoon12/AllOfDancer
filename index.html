@@ -11,6 +11,10 @@ if (/SamsungBrowser/i.test(navigator.userAgent)) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <meta name="theme-color" content="#050505">
 
 <title>AllOfDancer</title>
@@ -506,10 +510,21 @@ footer {
     }
 
 .hero h1 {
+    font-family: 'Arimo', Arial, sans-serif;
+
     font-size: clamp(54px, 15vw, 96px);
 
-    letter-spacing: -0.06em;
+    font-weight: 700;
+    letter-spacing: -0.055em;
     line-height: 0.85;
+}
+
+.hero h1 span {
+    font-family: inherit;
+    font-weight: 700;
+
+    color: transparent;
+    -webkit-text-stroke: 1.5px white;
 }
     .hero p {
         margin-top: 28px;
