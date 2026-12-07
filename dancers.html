@@ -998,13 +998,13 @@ html, body {
     }
 
 
-    /* GENRE GRID */
+   /* GENRE GRID */
 
-    .genre-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-        width: 100%;
-    }
+.genre-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+    width: 100%;
+}
 
     .genre {
         min-width: 0;
@@ -1030,13 +1030,76 @@ html, body {
     }
 
 
-    /* PROFILE GRID */
+  /* PROFILE GRID */
 
-    .profile-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        width: 100%;
-    }
+/* 모바일 프로필 4열 배치 */
 
+.profile-grid {
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 6px;
+
+}
+
+.profile-info {
+
+    padding: 7px 5px;
+
+}
+
+.profile-info h3 {
+
+    font-size: 10px;
+
+    margin-bottom: 4px;
+
+}
+
+.profile-real-name {
+
+    font-size: 8px;
+
+}
+
+.profile-age {
+
+    font-size: 8px;
+
+}
+
+.profile-genre {
+
+    font-size: 7px;
+
+    letter-spacing: 0;
+
+}
+
+.profile-subgenre,
+.profile-location {
+
+    font-size: 7px;
+
+    letter-spacing: 0;
+
+}
+
+.profile-info > div {
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+}
+
+.profile-image {
+
+    font-size: 7px;
+
+}
     .profile {
         min-width: 0;
     }
