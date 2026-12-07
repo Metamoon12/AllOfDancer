@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+    <script>
+if (/SamsungBrowser/i.test(navigator.userAgent)) {
+    document.documentElement.classList.add('samsung-internet');
+}
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
@@ -154,6 +159,31 @@ nav a:hover {
 
     z-index: 1;
     pointer-events: none;
+
+    background: linear-gradient(
+        180deg,
+        rgba(255,255,255,0.38) 0%,
+        rgba(255,255,255,0.20) 25%,
+        rgba(255,255,255,0.08) 60%,
+        transparent 100%
+    );
+
+    clip-path: polygon(
+        40% 0,
+        60% 0,
+        100% 100%,
+        0 100%
+    );
+
+    filter: blur(20px);
+    opacity: 0.85;
+    mix-blend-mode: screen;
+}
+
+
+/* SAMSUNG INTERNET ONLY */
+
+html.samsung-internet .spotlight {
 
     background: linear-gradient(
         180deg,
