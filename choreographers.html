@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+
+<title>AllOfDancer | Choreographers</title>
+
+<style>
+    
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #050505;
+    color: white;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6%;
+
+    z-index: 100;
+
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(10px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -1px;
+
+    text-decoration: none;
+    color: white;
+    display: inline-block;
+}
+
+.logo span {
+    color: #ff3c00;
+}
+.back {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.back:hover {
+    color: #ff3c00;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    padding: 170px 8% 80px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% -20%,
+            rgba(255,255,255,0.20),
+            rgba(0,0,0,0) 55%
+        ),
+        linear-gradient(
+            to bottom,
+            #111,
+            #050505
+        );
+}
+
+.small-title {
+    font-size: 13px;
+    letter-spacing: 6px;
+    color: #ff3c00;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 9vw, 110px);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -6px;
+}
+
+.hero h1 span {
+    color: transparent;
+    -webkit-text-stroke: 2px white;
+}
+
+.hero p {
+    margin-top: 30px;
+    color: #888;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   SECTION
+========================= */
+
+section {
+    padding: 90px 8%;
+}
+
+.section-title {
+    font-size: 38px;
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+.section-sub {
+    color: #777;
+    margin-bottom: 40px;
+}
+
+
+/* =========================
+   GENRE
+========================= */
+
+.genre-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.genre {
+    padding: 28px 22px;
+
+    background: #111;
+    border: 1px solid #222;
+
+    color: white;
+
+    transition: 0.3s;
+
+    cursor: pointer;
+}
+
+.genre-number {
+    color: #ff3c00;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+.genre h3 {
+    font-size: 21px;
+}
+
+.genre:hover,
+.genre.active {
+    background: #ff3c00;
+    border-color: #ff3c00;
+    transform: translateY(-5px);
+}
+
+.genre:hover .genre-number,
+.genre.active .genre-number {
+    color: white;
+}
+
+
+/* =========================
+   DANCERS
+========================= */
+
+.dancer-section {
+    background: #0b0b0b;
+}
+
+.dancer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 40px;
+}
+
+.current-genre {
+    color: #ff3c00;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+
+/* =========================
+   PROFILE GRID
+========================= */
+
+.profile-grid {
+
+    display: grid;
+
+    /* ⭐ 한 줄에 5개 */
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 14px;
+}
+
+
+/* =========================
+   PROFILE CARD
+========================= */
+
+.profile {
+
+    background: #111;
+
+    border: 1px solid #222;
+
+    transition: 0.3s;
+
+    overflow: hidden;
+
+    cursor: pointer;
+}
+
+.profile:hover {
+
+    transform: translateY(-6px);
+
+    border-color: #ff3c00;
+
+}
+
+
+/* PROFILE IMAGE */
+
+.profile-image {
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1.15;
+
+    background:
+        linear-gradient(
+            135deg,
+            #222,
+            #090909
+        );
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #444;
+
+    font-size: 11px;
+
+    overflow: hidden;
+}
+
+.profile-image img {
+    
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+
+/* PROFILE INFO */
+
+.profile-info {
+
+    padding: 16px;
+
+}
+
+
+/* DANCER NAME */
+
+.profile-info h3 {
+
+    font-size: 18px;
+
+    margin-bottom: 5px;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+}
+
+
+/* REAL NAME */
+
+.profile-real-name {
+
+    color: #aaa;
+
+    font-size: 12px;
+
+    margin-bottom: 10px;
+
+}
+
+
+/* AGE */
+
+.profile-age {
+
+    color: #777;
+
+    font-size: 11px;
+
+    margin-bottom: 6px;
+
+}
+
+
+/* GENRE */
+
+.profile-genre {
+
+    color: #ff3c00;
+
+    font-size: 10px;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 7px;
+
+}
+
+
+/* SUB GENRE */
+
+.profile-subgenre {
+
+    color: #888;
+
+    font-size: 11px;
+
+    margin-bottom: 7px;
+
+}
+
+
+/* LOCATION */
+
+.profile-location {
+
+    color: #777;
+
+    font-size: 11px;
+
+    margin-bottom: 5px;
+
+}
+
+
+/* =========================
+   REGISTER
+========================= */
+
+.register {
+
+    margin-top: 60px;
+
+    border: 1px solid #333;
+
+    padding: 35px;
+
+    background: #101010;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+.register-text h3 {
+
+    font-size: 24px;
+
+    margin-bottom: 10px;
+}
+
+.register-text p {
+
+    color: #777;
+
+    font-size: 14px;
+}
+
+.register-button {
+
+    display: inline-block;
+
+    padding: 15px 28px;
+
+    background: #ff3c00;
+
+    color: white;
+
+    border: none;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.register-button:hover {
+
+    background: #ff5722;
+
+    transform: translateY(-3px);
+
+}
+
+
+/* =========================
+   MODAL
+========================= */
+
+.modal {
+
+    display: none;
+
+    position: fixed;
+
+    z-index: 1000;
+
+    left: 0;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    background: rgba(0,0,0,0.85);
+
+    backdrop-filter: blur(8px);
+
+    overflow-y: auto;
+
+    padding: 50px 20px;
+}
+
+.modal.active {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: flex-start;
+}
+
+.modal-content {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 760px;
+
+    background: #111;
+
+    border: 1px solid #333;
+
+    padding: 45px;
+
+}
+
+.modal-title {
+
+    font-size: 32px;
+
+    font-weight: 900;
+
+    margin-bottom: 10px;
+}
+
+.modal-subtitle {
+
+    color: #777;
+
+    font-size: 14px;
+
+    margin-bottom: 35px;
+}
+
+.close-modal {
+
+    position: absolute;
+
+    top: 18px;
+
+    right: 25px;
+
+    color: #777;
+
+    font-size: 30px;
+
+    cursor: pointer;
+}
+
+.close-modal:hover {
+
+    color: #ff3c00;
+}
+
+
+/* =========================
+   FORM
+========================= */
+
+.form-group {
+
+    margin-bottom: 22px;
+}
+
+.form-group label {
+
+    display: block;
+
+    color: #ddd;
+
+    font-size: 13px;
+
+    margin-bottom: 9px;
+}
+
+.required {
+
+    color: #ff3c00;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+
+    width: 100%;
+
+    padding: 14px 15px;
+
+    background: #080808;
+
+    border: 1px solid #333;
+
+    color: white;
+
+    outline: none;
+
+    font-family: inherit;
+
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+
+    border-color: #ff3c00;
+}
+
+.form-group textarea {
+
+    min-height: 130px;
+
+    resize: vertical;
+
+    line-height: 1.6;
+}
+
+.form-row {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+}
+
+
+/* =========================
+   UPLOAD
+========================= */
+
+.upload-box {
+
+    border: 1px dashed #444;
+
+    background: #080808;
+
+    padding: 25px;
+
+    text-align: center;
+}
+
+.upload-box input {
+
+    display: none;
+}
+
+.upload-label {
+
+    display: inline-block;
+
+    padding: 13px 22px;
+
+    background: #222;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 13px;
+}
+
+.upload-label:hover {
+
+    background: #ff3c00;
+}
+
+.upload-description {
+
+    color: #666;
+
+    font-size: 12px;
+
+    margin-top: 12px;
+}
+
+.image-preview {
+
+    margin-top: 20px;
+
+    width: 160px;
+
+    height: 190px;
+
+    margin-left: auto;
+
+    margin-right: auto;
+
+    background: #151515;
+
+    border: 1px solid #333;
+
+    display: none;
+
+    overflow: hidden;
+}
+
+.image-preview img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.reference-list {
+
+    margin-top: 15px;
+
+    color: #888;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+}
+
+
+/* SUBMIT */
+
+.submit-button {
+
+    width: 100%;
+
+    padding: 17px;
+
+    background: #ff3c00;
+
+    border: none;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.submit-button:hover {
+
+    background: #ff5722;
+}
+
+
+/* EMPTY */
+
+.empty-profile {
+
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    padding: 70px 20px;
+
+    color: #555;
+
+    border: 1px dashed #222;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+
+    padding: 40px 8%;
+
+    border-top: 1px solid #222;
+
+    color: #555;
+
+    font-size: 13px;
+
+    display: flex;
+
+    justify-content: space-between;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1200px) {
+
+    .profile-grid {
+
+        grid-template-columns:
+            repeat(4, 1fr);
+
+    }
+
+}
+
+
+@media (max-width: 900px) {
+
+    .genre-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+    .profile-grid {
+
+        grid-template-columns:
+            repeat(3, 1fr);
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    header {
+
+        height: 65px;
+
+        padding: 0 5%;
+
+    }
+
+    .hero {
+
+        padding: 140px 7% 70px;
+
+    }
+
+       /* MOBILE HERO TITLE */
+
+    .hero h1 {
+
+        font-family: 'Arimo', Arial, sans-serif;
+
+        font-size: clamp(42px, 12vw, 80px);
+
+        font-weight: 700;
+
+        -webkit-text-stroke: 0.45px white;
+
+        letter-spacing: -0.045em;
+
+        line-height: 0.85;
+
+    }
+
+    .hero h1 span {
+
+        font-family: inherit;
+
+        font-weight: 700;
+
+        color: transparent;
+
+        -webkit-text-stroke: 2px white;
+
+    }
+
+    section {
+
+        padding: 70px 7%;
+
+    }
+
+    .genre-grid {
+
+        grid-template-columns:
+            1fr 1fr;
+
+    }
+
+    .profile-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap: 10px;
+
+    }
+
+    .profile-info {
+
+        padding: 12px;
+
+    }
+
+    .profile-info h3 {
+
+        font-size: 15px;
+
+    }
+
+    .register {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 25px;
+
+    }
+
+    footer {
+
+        flex-direction: column;
+
+        gap: 10px;
+
+    }
+
+    .modal {
+
+        padding: 20px 10px;
+
+    }
+
+    .modal-content {
+
+        padding: 30px 20px;
+
+    }
+
+    .form-row {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+/* =========================
+   MOBILE WIDTH OPTIMIZATION
+========================= */
+
+/* 가로 넘침 방지 */
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    /* HEADER */
+
+    header {
+        width: 100%;
+        padding: 0 5%;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 20px;
+        white-space: nowrap;
+    }
+
+    .back {
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        width: 100%;
+        max-width: 100%;
+        padding: 140px 6% 70px;
+        overflow: hidden;
+    }
+
+    .hero h1 {
+        font-family: 'Arimo', Arial, sans-serif;
+
+        font-size: clamp(42px, 12vw, 70px);
+
+        font-weight: 700;
+
+        -webkit-text-stroke: 0.45px white;
+
+        letter-spacing: -0.045em;
+
+        line-height: 0.85;
+
+        max-width: 100%;
+    }
+
+    .hero h1 span {
+        font-family: inherit;
+        font-weight: 700;
+
+        color: transparent;
+
+        -webkit-text-stroke: 2px white;
+    }
+
+
+/* GENRE GRID */
+
+.genre-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+}
+
+    .genre {
+        min-width: 0;
+        padding: 22px 14px;
+    }
+
+    .genre h3 {
+        font-size: clamp(13px, 3.5vw, 18px);
+        overflow-wrap: anywhere;
+    }
+
+
+    /* DANCER HEADER */
+
+    .dancer-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .current-genre {
+        max-width: 100%;
+    }
+
+
+/* PROFILE GRID */
+
+.profile-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+}
+
+/* PROFILE INFO */
+
+.profile-info {
+    padding: 10px 7px;
+}
+
+/* DANCER NAME */
+
+.profile-info h3 {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+/* REAL NAME */
+
+.profile-real-name {
+    font-size: 10px;
+}
+
+/* AGE */
+
+.profile-age {
+    font-size: 10px;
+}
+
+/* GENRE */
+
+.profile-genre {
+    font-size: 9px;
+    letter-spacing: 0;
+}
+
+/* SUB GENRE & LOCATION */
+
+.profile-subgenre,
+.profile-location {
+    font-size: 9px;
+    letter-spacing: 0;
+    line-height: 1.5;
+}
+.profile-info > div {
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+}
+
+.profile-image {
+
+    font-size: 7px;
+
+}
+    .profile {
+        min-width: 0;
+    }
+
+    .profile-info {
+        min-width: 0;
+    }
+
+
+    /* REGISTER */
+
+    .register {
+        width: 100%;
+        min-width: 0;
+        padding: 25px 20px;
+    }
+
+    .register-text {
+        min-width: 0;
+    }
+
+    .register-button {
+        max-width: 100%;
+    }
+
+
+    /* MODAL */
+
+    .modal {
+        width: 100%;
+        padding: 20px 10px;
+    }
+
+    .modal-content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 30px 18px;
+    }
+
+    .form-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .form-group,
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+    .hero h1 {
+        font-size: clamp(38px, 11.5vw, 46px);
+    }
+
+    .back {
+        font-size: 10px;
+    }
+
+    .genre {
+        padding: 20px 11px;
+    }
+
+}
+    
+</style>
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <a href="index.html" class="logo" aria-label="AllOfDancer 홈으로 이동">
+        AllOf<span>Dancer</span>
+    </a>
+
+    <a href="index.html" class="back">
+        ← BACK TO HOME
+    </a>
+
+</header>
+
+
+<!-- HERO -->
+
+<div class="small-title">
+    ALL OF DANCER · CHOREOGRAPHERS
+</div>
+
+<h1>
+    FIND<br>
+    <span>CHOREO</span>
+</h1>
+
+<p>
+    새로운 안무가를 찾아보세요.<br>
+    자신의 안무와 역량을 보여주고 새로운 기회를 만나보세요.
+</p>
+
+</section>
+
+
+<!-- DANCERS -->
+
+<section class="dancer-section">
+
+    <div class="dancer-header">
+
+        <div>
+
+           <div class="section-title">
+    CHOREOGRAPHERS
+</div>
+
+<div class="section-sub">
+    등록된 안무가들의 프로필입니다.
+</div>
+        </div>
+
+       <div class="current-genre">
+    CHOREOGRAPHY
+</div>
+
+    </div>
+
+
+    <div
+        class="profile-grid"
+        id="profileGrid"
+    >
+    </div>
+
+
+    <!-- REGISTER -->
+
+    <div class="register">
+
+        <div class="register-text">
+
+            <h3>
+                ARE YOU A CHOREOGRAPHER?
+            </h3>
+
+            <p>
+                당신의 춤과 프로필을 AllOfDancer에 등록해보세요.
+            </p>
+
+        </div>
+
+        <button
+            class="register-button"
+            id="openModal"
+        >
+            PROFILE 등록하기
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div>
+        © 2026 AllOfDancer
+    </div>
+
+    <div>
+        DANCE · PEOPLE · OPPORTUNITY
+    </div>
+
+</footer>
+
+
+<!-- =========================
+     REGISTER MODAL
+========================= -->
+
+<div
+    class="modal"
+    id="profileModal"
+>
+
+    <div class="modal-content">
+
+        <div
+            class="close-modal"
+            id="closeModal"
+        >
+            ×
+        </div>
+
+
+        <div class="modal-title">
+            REGISTER PROFILE
+        </div>
+
+        <div class="modal-subtitle">
+            당신의 춤과 활동 정보를 등록해주세요.
+        </div>
+
+
+        <form id="profileForm">
+
+
+            <!-- 이름 / 댄서네임 -->
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>
+                        이름
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="realName"
+                        placeholder="이름을 입력해주세요"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        댄서네임
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="dancerName"
+                        placeholder="활동명을 입력해주세요"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- 나이 -->
+
+            <div class="form-group">
+
+                <label>
+                    나이
+                </label>
+
+                <input
+                    type="number"
+                    id="age"
+                    placeholder="나이"
+                    min="1"
+                    max="100"
+                >
+
+            </div>
+
+
+            <!-- 활동 가능 지역 -->
+
+            <div class="form-group">
+
+                <label>
+                    활동 가능 지역
+                </label>
+
+                <input
+                    type="text"
+                    id="activityLocation"
+                    placeholder="예: 서울 / 경기 / 전국"
+                >
+
+            </div>
+
+
+            <!-- 현재 거주지역 -->
+
+            <div class="form-group">
+
+                <label>
+                    현재 거주지역
+                </label>
+
+                <input
+                    type="text"
+                    id="currentLocation"
+                    placeholder="예: 서울 / 전주 / 부산"
+                >
+
+            </div>
+
+
+            <!-- 주장르 / 부장르 -->
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>
+                        주장르
+                        <span class="required">*</span>
+                    </label>
+
+                   <select id="mainGenre" required>
+
+    <option value="CHOREOGRAPHY" selected>
+        CHOREOGRAPHY
+    </option>
+
+</select>
+
+                        <option value="">
+                            장르 선택
+                        </option>
+
+                        <option value="BREAKING">BREAKING</option>
+                        <option value="POPPING">POPPING</option>
+                        <option value="LOCKING">LOCKING</option>
+                        <option value="WAACKING">WAACKING</option>
+                        <option value="HIPHOP">HIPHOP</option>
+                        <option value="HOUSE">HOUSE</option>
+                        <option value="KRUMP">KRUMP</option>
+                        <option value="CHOREOGRAPHY">CHOREOGRAPHY</option>
+                        <option value="VOGUE">VOGUE</option>
+                        <option value="DANCEHALL">DANCEHALL</option>
+                        <option value="CONTEMPORARY">CONTEMPORARY</option>
+                        <option value="ETC">ETC.</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        부장르
+                    </label>
+
+                    <input
+                        type="text"
+                        id="subGenre"
+                        placeholder="예: HIPHOP, HOUSE"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- SNS -->
+
+            <div class="form-group">
+
+                <label>
+                    SNS 주소
+                </label>
+
+                <input
+                    type="url"
+                    id="sns"
+                    placeholder="https://instagram.com/..."
+                >
+
+            </div>
+
+
+            <!-- 경력 -->
+
+            <div class="form-group">
+
+                <label>
+                    경력사항
+                </label>
+
+                <textarea
+                    id="career"
+                    placeholder="수상 경력, 활동 경력, 소속팀, 공연, 방송 등을 입력해주세요."
+                ></textarea>
+
+            </div>
+
+
+            <!-- 자기소개 -->
+
+            <div class="form-group">
+
+                <label>
+                    간단한 자기소개
+                </label>
+
+                <textarea
+                    id="description"
+                    placeholder="자신의 스타일이나 춤에 대한 이야기를 자유롭게 작성해주세요."
+                ></textarea>
+
+            </div>
+
+
+            <!-- 대표사진 -->
+
+            <div class="form-group">
+
+                <label>
+                    대표사진
+                </label>
+
+                <div class="upload-box">
+
+                    <label
+                        for="profileImage"
+                        class="upload-label"
+                    >
+                        대표사진 선택
+                    </label>
+
+                    <input
+                        type="file"
+                        id="profileImage"
+                        accept="image/*"
+                    >
+
+                    <div class="upload-description">
+                        프로필에 표시될 대표사진입니다.
+                    </div>
+
+                    <div
+                        class="image-preview"
+                        id="imagePreview"
+                    >
+
+                        <img
+                            id="previewImage"
+                            src=""
+                            alt="대표사진 미리보기"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- 참고자료 -->
+
+            <div class="form-group">
+
+                <label>
+                    참고자료
+                </label>
+
+                <div class="upload-box">
+
+                    <label
+                        for="referenceFiles"
+                        class="upload-label"
+                    >
+                        참고자료 선택
+                    </label>
+
+                    <input
+                        type="file"
+                        id="referenceFiles"
+                        multiple
+                    >
+
+                    <div class="upload-description">
+                        춤 영상, 사진, 포트폴리오 등을 선택해주세요.
+                    </div>
+
+                    <div
+                        class="reference-list"
+                        id="referenceList"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- 등록 -->
+
+            <button
+                type="submit"
+                class="submit-button"
+            >
+                PROFILE 등록하기
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   기본 설정
+========================= */
+
+const CHOREOGRAPHY = "CHOREOGRAPHY";
+
+const profileGrid =
+    document.getElementById("profileGrid");
+
+
+/* =========================
+   MODAL
+========================= */
+
+const modal =
+    document.getElementById("profileModal");
+
+const openModal =
+    document.getElementById("openModal");
+
+const closeModal =
+    document.getElementById("closeModal");
+
+
+openModal.addEventListener("click", function() {
+
+    modal.classList.add("active");
+
+    document.body.style.overflow = "hidden";
+
+});
+
+
+closeModal.addEventListener("click", closeProfileModal);
+
+
+function closeProfileModal() {
+
+    modal.classList.remove("active");
+
+    document.body.style.overflow = "";
+
+}
+
+
+modal.addEventListener("click", function(event) {
+
+    if (event.target === modal) {
+
+        closeProfileModal();
+
+    }
+
+});
+
+
+/* =========================
+   IMAGE PREVIEW
+========================= */
+
+const profileImage =
+    document.getElementById("profileImage");
+
+const imagePreview =
+    document.getElementById("imagePreview");
+
+const previewImage =
+    document.getElementById("previewImage");
+
+
+profileImage.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (!file) {
+
+        imagePreview.style.display = "none";
+
+        return;
+
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+
+        previewImage.src = event.target.result;
+
+        imagePreview.style.display = "block";
+
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+
+/* =========================
+   REFERENCE FILES
+========================= */
+
+const referenceFiles =
+    document.getElementById("referenceFiles");
+
+const referenceList =
+    document.getElementById("referenceList");
+
+
+referenceFiles.addEventListener("change", function() {
+
+    referenceList.innerHTML = "";
+
+    Array.from(this.files).forEach(file => {
+
+        const item = document.createElement("div");
+
+        item.textContent = "• " + file.name;
+
+        referenceList.appendChild(item);
+
+    });
+
+});
+
+
+/* =========================
+   HTML SECURITY
+========================= */
+
+function escapeHTML(text) {
+
+    const div = document.createElement("div");
+
+    div.textContent = String(text ?? "");
+
+    return div.innerHTML;
+
+}
+
+
+/* =========================
+   PROFILE CARD
+========================= */
+
+function createProfileCard(data) {
+
+    const profile = document.createElement("div");
+
+    profile.className = "profile";
+
+    profile.dataset.genre = data.main_genre;
+
+    profile.dataset.profileId = data.id;
+
+
+    profile.addEventListener("click", function() {
+
+        openProfile(data.id);
+
+    });
+
+
+    /* PROFILE IMAGE */
+
+    let imageHTML = "PROFILE IMAGE";
+
+    if (data.profile_image) {
+
+        imageHTML = `
+            <img
+                src="${escapeHTML(data.profile_image)}"
+                alt="프로필 이미지"
+            >
+        `;
+
+    }
+
+
+    /* AGE */
+
+    let ageHTML = "";
+
+    if (data.age) {
+
+        ageHTML = `
+            <div class="profile-age">
+                AGE · ${escapeHTML(data.age)}
+            </div>
+        `;
+
+    }
+
+
+    /* SUB GENRE */
+
+    let subGenreHTML = "";
+
+    if (data.sub_genre) {
+
+        subGenreHTML = `
+            <div class="profile-subgenre">
+                SUB · ${escapeHTML(data.sub_genre)}
+            </div>
+        `;
+
+    }
+
+
+    /* ACTIVITY LOCATION */
+
+    let activityHTML = "";
+
+    if (data.available_region) {
+
+        activityHTML = `
+            <div class="profile-location">
+                활동지역 · ${escapeHTML(data.available_region)}
+            </div>
+        `;
+
+    }
+
+
+    /* RESIDENCE */
+
+    let residenceHTML = "";
+
+    if (data.residence) {
+
+        residenceHTML = `
+            <div class="profile-location">
+                거주지역 · ${escapeHTML(data.residence)}
+            </div>
+        `;
+
+    }
+
+
+    /* PROFILE CARD */
+
+    profile.innerHTML = `
+
+        <div class="profile-image">
+
+            ${imageHTML}
+
+        </div>
+
+
+        <div class="profile-info">
+
+            <div class="profile-genre">
+
+                CHOREOGRAPHY
+
+            </div>
+
+
+            <h3>
+
+                ${escapeHTML(data.stage_name)}
+
+            </h3>
+
+
+            <div class="profile-real-name">
+
+                ${escapeHTML(data.name)}
+
+            </div>
+
+
+            ${ageHTML}
+
+            ${subGenreHTML}
+
+            ${activityHTML}
+
+            ${residenceHTML}
+
+        </div>
+
+    `;
+
+
+    profileGrid.appendChild(profile);
+
+}
+
+
+/* =========================
+   LOAD CHOREOGRAPHERS
+========================= */
+
+async function loadProfiles() {
+
+    try {
+
+        profileGrid.innerHTML = `
+            <div class="empty-profile">
+                프로필을 불러오는 중입니다.
+            </div>
+        `;
+
+
+        const response = await fetch("/api/dancers");
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "프로필 데이터를 불러오지 못했습니다."
+            );
+
+        }
+
+
+        const profiles = await response.json();
+
+
+        if (!Array.isArray(profiles)) {
+
+            throw new Error(
+                "잘못된 프로필 데이터입니다."
+            );
+
+        }
+
+
+        /* 기존 프로필 제거 */
+
+        profileGrid.innerHTML = "";
+
+
+        /* 코레오 프로필만 추출 */
+
+        const choreographers = profiles.filter(data => {
+
+            return String(data.main_genre || "")
+                .trim()
+                .toUpperCase() === CHOREOGRAPHY;
+
+        });
+
+
+        /* 등록된 안무가가 없는 경우 */
+
+        if (choreographers.length === 0) {
+
+            const empty = document.createElement("div");
+
+            empty.className = "empty-profile";
+
+            empty.textContent =
+                "아직 등록된 안무가가 없습니다.";
+
+            profileGrid.appendChild(empty);
+
+            return;
+
+        }
+
+
+        /* 프로필 생성 */
+
+        choreographers.forEach(data => {
+
+            createProfileCard(data);
+
+        });
+
+
+    } catch (error) {
+
+        console.error(
+            "안무가 불러오기 오류:",
+            error
+        );
+
+
+        profileGrid.innerHTML = `
+            <div class="empty-profile">
+                프로필을 불러오지 못했습니다.
+                잠시 후 다시 시도해주세요.
+            </div>
+        `;
+
+    }
+
+}
+
+
+/* =========================
+   PROFILE REGISTER
+========================= */
+
+const profileForm =
+    document.getElementById("profileForm");
+
+
+profileForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+
+    /* 입력값 */
+
+    const realName =
+        document.getElementById("realName").value.trim();
+
+    const dancerName =
+        document.getElementById("dancerName").value.trim();
+
+    const age =
+        document.getElementById("age").value.trim();
+
+    const activityLocation =
+        document.getElementById("activityLocation").value.trim();
+
+    const currentLocation =
+        document.getElementById("currentLocation").value.trim();
+
+    const subGenre =
+        document.getElementById("subGenre").value.trim();
+
+    const sns =
+        document.getElementById("sns").value.trim();
+
+    const career =
+        document.getElementById("career").value.trim();
+
+    const description =
+        document.getElementById("description").value.trim();
+
+
+    /* 주장르 고정 */
+
+    const mainGenre = CHOREOGRAPHY;
+
+
+    try {
+
+        const response = await fetch("/api/dancers", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                name: realName,
+
+                stage_name: dancerName,
+
+                age: age ? Number(age) : null,
+
+                available_region: activityLocation,
+
+                residence: currentLocation,
+
+                main_genre: mainGenre,
+
+                sub_genre: subGenre,
+
+                sns: sns,
+
+                career: career,
+
+                introduction: description,
+
+                profile_image: "",
+
+                reference_video: ""
+
+            })
+
+        });
+
+
+        const result = await response.json();
+
+
+        if (!response.ok || !result.success) {
+
+            throw new Error(
+                result.error || "프로필 저장에 실패했습니다."
+            );
+
+        }
+
+
+        /* DB에서 다시 프로필 불러오기 */
+
+        await loadProfiles();
+
+
+        /* 모달 닫기 */
+
+        closeProfileModal();
+
+
+        /* 입력창 초기화 */
+
+        profileForm.reset();
+
+        imagePreview.style.display = "none";
+
+        previewImage.src = "";
+
+        referenceList.innerHTML = "";
+
+
+        alert("안무가 프로필이 등록되었습니다!");
+
+
+    } catch (error) {
+
+        console.error(
+            "프로필 저장 오류:",
+            error
+        );
+
+
+        alert(
+            "프로필 저장에 실패했습니다.\n\n" +
+            error.message
+        );
+
+    }
+
+});
+
+
+/* =========================
+   DETAIL PAGE
+========================= */
+
+function openProfile(profileId) {
+
+    window.location.href =
+        "profile.html?id=" +
+        encodeURIComponent(profileId);
+
+}
+
+
+/* =========================
+   FIRST LOAD
+========================= */
+
+loadProfiles();
+
+</script>
+
+</body>
+</html>
