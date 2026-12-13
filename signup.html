@@ -348,6 +348,15 @@ main {
 
 }
 
+    /* FORM SCROLL POSITION */
+
+html {
+    scroll-padding-top: 105px;
+}
+
+.form-section {
+    scroll-margin-top: 105px;
+}
 
 /* FORM AREA */
 
@@ -660,6 +669,16 @@ footer {
 
 @media (max-width: 768px) {
 
+    /* MOBILE FORM POSITION */
+
+html {
+    scroll-padding-top: 85px;
+}
+
+.form-section {
+    scroll-margin-top: 85px;
+}
+    
     header {
 
         height: 65px;
@@ -1364,52 +1383,60 @@ function showSignupForm(role) {
         formDescription.textContent =
             "댄서 및 안무가 활동에 필요한 정보를 입력해 주세요.";
 
-        dynamicFields.innerHTML = `
+      dynamicFields.innerHTML = `
 
-            ${inputField(
-                "실명",
-                "realName",
-                "실명을 입력하세요"
-            )}
+    ${inputField(
+        "실명",
+        "realName",
+        "실명을 입력하세요"
+    )}
 
-            ${inputField(
-                "활동명",
-                "stageName",
-                "댄서명 또는 안무가명"
-            )}
+    ${inputField(
+        "활동명",
+        "stageName",
+        "댄서명 또는 안무가명"
+    )}
 
-            ${selectField(
-                "활동 유형",
-                "activityType",
-                ["댄서", "안무가", "댄서 · 안무가"]
-            )}
+    ${selectField(
+        "활동 유형",
+        "activityType",
+        ["댄서", "안무가", "댄서 · 안무가"]
+    )}
 
-            ${selectField(
-                "주요 장르",
-                "mainGenre",
-                [
-                    "코레오",
-                    "힙합",
-                    "팝핑",
-                    "락킹",
-                    "왁킹",
-                    "브레이킹",
-                    "하우스",
-                    "기타"
-                ]
-            )}
+    ${selectField(
+        "주요 장르",
+        "mainGenre",
+        [
+            "코레오",
+            "힙합",
+            "팝핑",
+            "락킹",
+            "왁킹",
+            "브레이킹",
+            "하우스",
+            "기타"
+        ]
+    )}
 
-            ${inputField(
-                "주요 활동 지역",
-                "region",
-                "예: 서울, 경기, 전주 등",
-                "text",
-                true
-            )}
+    ${inputField(
+        "주요 활동 지역",
+        "region",
+        "예: 서울, 경기, 전주 등",
+        "text",
+        true
+    )}
 
-            ${accountFields()}
+    ${inputField(
+        "연락처",
+        "phone",
+        "연락 가능한 전화번호",
+        "tel",
+        true
+    )}
 
-        `;
+    ${accountFields()}
+
+`;
 
     }
 
