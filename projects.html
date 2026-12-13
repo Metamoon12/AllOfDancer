@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<meta name="theme-color" content="#050505">
+
+<link rel="icon" type="image/png" href="/favicon.png?v=1">
+<link rel="apple-touch-icon" href="/favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+
+<title>PROJECTS | AllOfDancer</title>
+
+
+<style>
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #050505;
+    color: white;
+    overflow-x: hidden;
+}
+
+
+/* HEADER */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6%;
+
+    z-index: 100;
+
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(10px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -1px;
+
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #ff3c00;
+}
+
+
+/* NAV */
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #ff3c00;
+}
+
+
+/* MOBILE MENU */
+
+.menu-toggle {
+    display: none;
+
+    width: 42px;
+    height: 42px;
+
+    background: transparent;
+    border: 1px solid #333;
+    border-radius: 5px;
+
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    width: 21px;
+    height: 2px;
+    background: white;
+}
+
+
+/* MAIN */
+
+main {
+    min-height: 100vh;
+}
+
+
+/* HERO */
+
+.project-hero {
+
+    position: relative;
+
+    padding: 165px 8% 100px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(255,255,255,0.12),
+            transparent 55%
+        ),
+        linear-gradient(
+            to bottom,
+            #111,
+            #050505
+        );
+
+    text-align: center;
+
+}
+
+.small-title {
+    color: #ff3c00;
+
+    font-size: 12px;
+    letter-spacing: 5px;
+
+    margin-bottom: 25px;
+}
+
+.project-hero h1 {
+
+    font-family: 'Arimo', Arial, sans-serif;
+
+    font-size: clamp(55px, 9vw, 110px);
+
+    font-weight: 700;
+    letter-spacing: -5px;
+
+    margin-bottom: 25px;
+
+}
+
+.project-hero h1 span {
+    color: transparent;
+    -webkit-text-stroke: 1.5px white;
+}
+
+.project-hero p {
+
+    color: #999;
+
+    font-size: 16px;
+    line-height: 1.8;
+
+}
+
+
+/* REGISTER BUTTON */
+
+.register-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 35px;
+
+    padding: 15px 30px;
+
+    background: #ff3c00;
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    border-radius: 4px;
+
+    transition: 0.3s;
+
+    border: none;
+    cursor: pointer;
+
+}
+
+.register-btn:hover {
+    background: #ff5722;
+    transform: translateY(-3px);
+}
+
+
+/* CONTENT */
+
+.project-container {
+
+    max-width: 1400px;
+
+    margin: 0 auto;
+
+    padding: 80px 8% 120px;
+
+}
+
+
+/* SECTION TITLE */
+
+.section-title {
+
+    font-size: 32px;
+    font-weight: 900;
+
+    margin-bottom: 12px;
+
+}
+
+.section-sub {
+
+    color: #777;
+
+    font-size: 14px;
+
+    margin-bottom: 35px;
+
+}
+
+
+/* SEARCH */
+
+.search-box {
+
+    display: flex;
+
+    gap: 12px;
+
+    margin-bottom: 25px;
+
+}
+
+.search-box input {
+
+    flex: 1;
+    min-width: 0;
+
+    height: 55px;
+
+    padding: 0 20px;
+
+    background: #111;
+
+    border: 1px solid #333;
+    border-radius: 4px;
+
+    color: white;
+
+    font-size: 14px;
+
+    outline: none;
+
+}
+
+.search-box input:focus {
+    border-color: #ff3c00;
+}
+
+.search-box input::placeholder {
+    color: #666;
+}
+
+.search-btn {
+
+    width: 110px;
+
+    background: #ff3c00;
+
+    color: white;
+
+    border: none;
+    border-radius: 4px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+}
+
+
+/* FILTER */
+
+.filters {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 60px;
+
+}
+
+.filters select {
+
+    width: 100%;
+
+    height: 50px;
+
+    padding: 0 15px;
+
+    background: #111;
+
+    border: 1px solid #333;
+    border-radius: 4px;
+
+    color: white;
+
+    font-size: 13px;
+
+    outline: none;
+
+    cursor: pointer;
+
+}
+
+.filters select:focus {
+    border-color: #ff3c00;
+}
+
+.filters option {
+    background: #111;
+}
+
+
+/* LIST HEADER */
+
+.list-header {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid #252525;
+
+}
+
+.list-header h2 {
+    font-size: 20px;
+}
+
+.project-count {
+    color: #ff3c00;
+    font-size: 13px;
+}
+
+
+/* PROJECT GRID */
+
+.project-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+}
+
+
+/* PROJECT CARD */
+
+.project-card {
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 340px;
+
+    padding: 28px;
+
+    background: #0e0e0e;
+
+    border: 1px solid #252525;
+
+    transition: 0.3s;
+
+}
+
+.project-card:hover {
+
+    transform: translateY(-5px);
+
+    border-color: #ff3c00;
+
+}
+
+
+/* CARD TOP */
+
+.card-top {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 25px;
+
+}
+
+.category {
+
+    color: #ff3c00;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+    font-weight: bold;
+
+}
+
+
+/* STATUS */
+
+.status {
+
+    padding: 6px 10px;
+
+    font-size: 10px;
+
+    border-radius: 3px;
+
+    font-weight: bold;
+
+    white-space: nowrap;
+
+}
+
+.status.recruiting {
+
+    background: rgba(255,60,0,0.12);
+    color: #ff6338;
+
+}
+
+.status.urgent {
+
+    background: rgba(255,60,0,0.2);
+    color: #ff3c00;
+
+}
+
+.status.closed {
+
+    background: #222;
+    color: #777;
+
+}
+
+
+/* CARD TITLE */
+
+.project-card h3 {
+
+    font-size: 20px;
+
+    line-height: 1.5;
+
+    margin-bottom: 14px;
+
+    word-break: keep-all;
+
+}
+
+.project-description {
+
+    color: #888;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    margin-bottom: 25px;
+
+}
+
+
+/* META */
+
+.project-meta {
+
+    display: grid;
+
+    gap: 12px;
+
+    margin-top: auto;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #252525;
+
+}
+
+.meta-item {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    font-size: 12px;
+
+}
+
+.meta-label {
+    color: #666;
+}
+
+.meta-value {
+    color: #ccc;
+    text-align: right;
+}
+
+
+/* CARD BUTTON */
+
+.detail-btn {
+
+    display: block;
+
+    width: 100%;
+
+    margin-top: 22px;
+
+    padding: 12px;
+
+    background: transparent;
+
+    border: 1px solid #444;
+
+    color: white;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+.detail-btn:hover {
+
+    border-color: #ff3c00;
+    color: #ff3c00;
+
+}
+
+
+/* EMPTY */
+
+.empty-message {
+
+    display: none;
+
+    padding: 80px 20px;
+
+    text-align: center;
+
+    border: 1px solid #222;
+
+    color: #777;
+
+}
+
+.empty-message h3 {
+
+    color: white;
+
+    margin-bottom: 12px;
+
+    font-size: 20px;
+
+}
+
+
+/* NOTICE */
+
+.demo-notice {
+
+    margin-top: 30px;
+
+    color: #666;
+
+    font-size: 11px;
+
+    line-height: 1.7;
+
+}
+
+
+/* FOOTER */
+
+footer {
+
+    padding: 40px 8%;
+
+    border-top: 1px solid #222;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    color: #555;
+
+    font-size: 12px;
+
+}
+
+
+/* TABLET */
+
+@media (min-width: 769px) and (max-width: 1050px) {
+
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    header {
+
+        height: 65px;
+
+        padding: 0 5%;
+
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .desktop-nav {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+
+    /* MOBILE NAV */
+
+    .mobile-nav {
+
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+
+        display: none;
+
+        flex-direction: column;
+
+        gap: 0;
+
+        padding: 10px 5% 15px;
+
+        background: rgba(5,5,5,0.97);
+
+        border-bottom: 1px solid #222;
+
+    }
+
+    .mobile-nav.is-open {
+        display: flex;
+    }
+
+    .mobile-nav a {
+
+        padding: 16px 5px;
+
+        border-bottom: 1px solid #222;
+
+    }
+
+
+    /* HERO */
+
+    .project-hero {
+
+        padding: 125px 6% 75px;
+
+    }
+
+    .small-title {
+
+        font-size: 10px;
+        letter-spacing: 3px;
+
+    }
+
+    .project-hero h1 {
+
+        font-size: clamp(48px, 13vw, 75px);
+
+        letter-spacing: -3px;
+
+    }
+
+    .project-hero p {
+
+        font-size: 13px;
+
+    }
+
+    .register-btn {
+
+        width: min(100%, 280px);
+
+        height: 50px;
+
+    }
+
+
+    /* CONTENT */
+
+    .project-container {
+
+        padding: 65px 6% 85px;
+
+    }
+
+    .section-title {
+        font-size: 27px;
+    }
+
+    .section-sub {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+
+    /* SEARCH */
+
+    .search-box {
+
+        gap: 8px;
+
+    }
+
+    .search-box input {
+
+        height: 49px;
+
+        padding: 0 12px;
+
+        font-size: 12px;
+
+    }
+
+    .search-btn {
+
+        width: 75px;
+
+        font-size: 12px;
+
+    }
+
+
+    /* FILTER */
+
+    .filters {
+
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+
+        margin-bottom: 45px;
+
+    }
+
+    .filters select {
+        height: 47px;
+    }
+
+
+    /* LIST HEADER */
+
+    .list-header h2 {
+        font-size: 18px;
+    }
+
+
+    /* GRID */
+
+    .project-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+
+    }
+
+    .project-card {
+
+        min-height: unset;
+
+        padding: 25px 22px;
+
+    }
+
+    .project-card h3 {
+        font-size: 19px;
+    }
+
+
+    /* FOOTER */
+
+    footer {
+
+        padding: 30px 6%;
+
+        flex-direction: column;
+
+        gap: 10px;
+
+        font-size: 11px;
+
+    }
+
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+    .project-hero h1 {
+        font-size: 45px;
+    }
+
+    .project-card {
+        padding: 22px 18px;
+    }
+
+}
+
+
+/* TOUCH */
+
+@media (hover: none) {
+
+    .project-card:hover {
+        transform: none;
+    }
+
+    .register-btn:hover {
+        transform: none;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <a href="index.html" class="logo">
+        AllOf<span>Dancer</span>
+    </a>
+
+
+    <nav class="desktop-nav">
+
+        <a href="index.html#about">ABOUT</a>
+
+        <a href="dancers.html">DANCERS</a>
+
+        <a href="projects.html" class="active">PROJECTS</a>
+
+        <a href="login.html">LOGIN</a>
+
+    </nav>
+
+
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="메뉴 열기"
+        aria-expanded="false"
+        type="button"
+    >
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+
+    <nav class="mobile-nav" id="mobileNav">
+
+        <a href="index.html#about">ABOUT</a>
+
+        <a href="dancers.html">DANCERS</a>
+
+        <a href="projects.html">PROJECTS</a>
+
+        <a href="login.html">LOGIN</a>
+
+    </nav>
+
+</header>
+
+
+
+<main>
+
+
+<!-- HERO -->
+
+<section class="project-hero">
+
+    <div class="small-title">
+        DANCE · PEOPLE · OPPORTUNITY
+    </div>
+
+    <h1>
+        FIND YOUR<br>
+        <span>PROJECT.</span>
+    </h1>
+
+    <p>
+        새로운 무대와 기회를 발견하세요.<br>
+        댄서와 안무가를 위한 다양한 프로젝트가 기다리고 있습니다.
+    </p>
+
+    <button
+        class="register-btn"
+        type="button"
+        onclick="registerProject()"
+    >
+        + 프로젝트 등록하기
+    </button>
+
+</section>
+
+
+
+<!-- PROJECT CONTENT -->
+
+<section class="project-container">
+
+
+    <div class="section-title">
+        PROJECT DISCOVERY
+    </div>
+
+    <div class="section-sub">
+        원하는 분야와 지역의 프로젝트를 찾아보세요.
+    </div>
+
+
+
+    <!-- SEARCH -->
+
+    <div class="search-box">
+
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="프로젝트명 또는 모집 내용을 검색하세요."
+        >
+
+        <button
+            class="search-btn"
+            id="searchBtn"
+            type="button"
+        >
+            검색
+        </button>
+
+    </div>
+
+
+
+    <!-- FILTER -->
+
+    <div class="filters">
+
+
+        <select id="categoryFilter">
+
+            <option value="">전체 분야</option>
+
+            <option value="performance">PERFORMANCE</option>
+
+            <option value="music-video">MUSIC VIDEO</option>
+
+            <option value="advertisement">ADVERTISEMENT</option>
+
+            <option value="choreography">CHOREOGRAPHY</option>
+
+            <option value="class">CLASS</option>
+
+            <option value="other">OTHER</option>
+
+        </select>
+
+
+
+        <select id="regionFilter">
+
+            <option value="">전체 지역</option>
+
+            <option value="서울">서울</option>
+
+            <option value="경기">경기</option>
+
+            <option value="인천">인천</option>
+
+            <option value="전주">전주</option>
+
+            <option value="부산">부산</option>
+
+            <option value="대전">대전</option>
+
+            <option value="전국">전국</option>
+
+        </select>
+
+
+
+        <select id="statusFilter">
+
+            <option value="">전체 모집 상태</option>
+
+            <option value="recruiting">모집 중</option>
+
+            <option value="urgent">마감 임박</option>
+
+            <option value="closed">모집 마감</option>
+
+        </select>
+
+
+    </div>
+
+
+
+    <!-- LIST HEADER -->
+
+    <div class="list-header">
+
+        <h2>PROJECT LIST</h2>
+
+        <div class="project-count" id="projectCount">
+            TOTAL 06
+        </div>
+
+    </div>
+
+
+
+    <!-- PROJECT GRID -->
+
+    <div class="project-grid" id="projectGrid">
+
+
+        <!-- PROJECT 01 -->
+
+        <article
+            class="project-card"
+            data-category="performance"
+            data-region="서울"
+            data-status="recruiting"
+        >
+
+            <div class="card-top">
+
+                <div class="category">
+                    PERFORMANCE
+                </div>
+
+                <div class="status recruiting">
+                    RECRUITING
+                </div>
+
+            </div>
+
+
+            <h3>
+                연말 브랜드 쇼케이스<br>
+                퍼포먼스 댄서 모집
+            </h3>
+
+            <p class="project-description">
+                브랜드 행사 무대에 참여할 퍼포먼스 댄서를 모집합니다.
+            </p>
+
+
+            <div class="project-meta">
+
+                <div class="meta-item">
+                    <span class="meta-label">모집 인원</span>
+                    <span class="meta-value">5명</span>
+                </div>
+
+                <div class="meta-item">
+                    <span class="meta-label">모집 대상</span>
+                    <span class="meta-value">댄서</span>
+                </div>
+
+                <div class="meta-item">
+                    <span class="meta-label">활동 지역</span>
+                    <span class="meta-value">서울</span>
+                </div>
+
+                <div class="meta-item">
+                    <span class="meta-label">모집 마감</span>
+                    <span class="meta-value">2026.12.20</span>
+                </div>
+
+            </div>
+
+
+            <button class="detail-btn" type="button">
+                상세보기 →
+            </button>
+
+        </article>
+
+
+
+        <!-- PROJECT 02 -->
+
+        <article
+            class="project-card"
+            data-category="music-video"
+            data-region="경기"
+            data-status="urgent"
+        >
+
+            <div class="card-top">
+
+                <div class="category">
+                    MUSIC VIDEO
+                </div>
+
+                <div class="status urgent">
+                    URGENT
+                </div>
+
+            </div>
+
+
+            <h3>
+                아티스트 뮤직비디오<br>
+                안무 및 출연자 모집
+            </h3>
+
+            <p class="project-description">
+                신규 아티스트 뮤직비디오 촬영에 참여할 인원을 모집합니다.
+            </p>
+
+
+            <div class="project-meta">
+
+                <div class="meta-item">
+                    <span class="meta-label">모집 인원</span>
+                    <span class="meta-value">4명</span>
+                </div>
+
+                <div class="meta-item">
+                    <span class="meta-label">모집 대상</span>
+                    <span class="meta-value">안무가 · 댄서</span>
+                </div>
+
+                <div class="meta-item">
+                    <span class="meta-label">활동 지역</span>
+                    <span class="meta-value">경기</span>
+                </div>
+
+                <div class="meta-item">
+                    <span class="meta-label">모집 마감</span>
+                    <span class="meta-value">2026.12.17</span>
+                </div>
+
+            </div>
+
+
+            <button class="detail-btn" type="button">
+                상세보기 →
+            </button>
+
+        </article>
+
+
+
+        <!-- PROJECT 03 -->
+
+        <article
+            class="project-card"
+            data-category="choreography"
+            data-region="서울"
+            data-status="recruiting"
+        >
+
+            <div class="card-top">
+
+                <div class="category">
+                    CHOREOGRAPHY
+                </div>
+
+                <div class="status recruiting">
+                    RECRUITING
+                </div>
+
+            </div>
+
+
+            <h3>
+                신규 아티스트<br>
+                퍼포먼스 안무 제작
+            </h3>
+
+            <p class="project-description">
+                음악 콘셉트에 맞는 창작 안무를 제작할 안무가를 모집합니다.
+            </p>
+
+
+            <div class="project-meta">
+
+                <div class="meta-item">
+                    <span class="meta-label">모집 인원</span>
+                    <span class="meta-value">1명</span>
+                </div>
+
+                <div class="meta-item">
+                    <span class="meta-label">모집 대상</span>
+                    <span class="meta-value">안무가</span>
+                </div>
+
+                <div class="meta-item">
+                    <span class="meta-label">활동 지역</span>
+                    <span class="meta-value">서울</span>
+                </div>
+
+                <div class="meta-item">
+                    <span class="meta-label">모집 마감</span>
+                    <span class="meta-value">2027.01.05</span>
+                </div>
+
+            </div>
+
+
+            <button class="detail-btn" type="button">
+                상세보기 →
+            </button>
+
+        </article>
+
+
+
+        <!-- PROJECT 04 -->
+
+        <article
+            class="project-card"
+            data-category="class"
+            data-region="전주"
+            data-status="recruiting"
+        >
+
+            <div class="card-top">
+
+                <div class="category">
+                    CLASS
+                </div>
+
+                <div class="status recruiting">
+                    RECRUITING
+                </div>
+
+            </div>
+
+
+            <h3>
+                청소년 K-POP 댄스<br>
+                클래스 강사 모집
+            </h3>
+
+            <p class="project-description">
+                청소년 대상 댄스 교육 프로그램을 진행할 강사를 모집합니다.
+            </p>
+
+
+            <div class="project-meta">
+
+                <div class="meta-item">
+                    <span class="meta-label">모집 인원</span>
+                    <span class="meta-value">2명</span>
+                </div>
+
+                <div class="meta-item">
+                    <span class="meta-label">모집 대상</span>
+                    <span class="meta-value">댄서 · 강사</span>
+                </div>
+
+                <div class="meta-item">
+                    <span class="meta-label">활동 지역</span>
+                    <span class="meta-value">전주</span>
+                </div>
+
+                <div class="meta-item">
+                    <span class="meta-label">모집 마감</span>
+                    <span class="meta-value">2027.01.12</span>
+                </div>
+
+            </div>
+
+
+            <button class="detail-btn" type="button">
+                상세보기 →
+            </button>
+
+        </article>
+
+
+
+        <!-- PROJECT 05 -->
+
+        <article
+            class="project-card"
+            data-category="advertisement"
+            data-region="부산"
+            data-status="closed"
+        >
+
+            <div class="card-top">
+
+                <div class="category">
+                    ADVERTISEMENT
+                </div>
+
+                <div class="status closed">
+                    CLOSED
+                </div>
+
+            </div>
+
+
+            <h3>
+                스포츠 브랜드<br>
+                캠페인 영상 출연자 모집
+            </h3>
+
+            <p class="project-description">
+                스포츠 브랜드 홍보 영상에 참여할 퍼포먼스 댄서를 모집했던 프로젝트입니다.
+            </p>
+
+
+            <div class="project-meta">
+
+                <div class="meta-item">
+                    <span class="meta-label">모집 인원</span>
+                    <span class="meta-value">6명</span>
+                </div>
+
+                <div class="meta-item">
+                    <span class="meta-label">모집 대상</span>
+                    <span class="meta-value">댄서</span>
+                </div>
+
+                <div class="meta-item">
+                    <span class="meta-label">활동 지역</span>
+                    <span class="meta-value">부산</span>
+                </div>
+
+                <div class="meta-item">
+                    <span class="meta-label">모집 마감</span>
+                    <span class="meta-value">2026.12.10</span>
+                </div>
+
+            </div>
+
+
+            <button class="detail-btn" type="button">
+                상세보기 →
+            </button>
+
+        </article>
+
+
+
+        <!-- PROJECT 06 -->
+
+        <article
+            class="project-card"
+            data-category="performance"
+            data-region="대전"
+            data-status="recruiting"
+        >
+
+            <div class="card-top">
+
+                <div class="category">
+                    PERFORMANCE
+                </div>
+
+                <div class="status recruiting">
+                    RECRUITING
+                </div>
+
+            </div>
+
+
+            <h3>
+                겨울 시즌 스트릿댄스<br>
+                공연팀 모집
+            </h3>
+
+            <p class="project-description">
+                겨울 시즌 특별 공연에 참여할 댄서와 안무가를 모집합니다.
+            </p>
+
+
+            <div class="project-meta">
+
+                <div class="meta-item">
+                    <span class="meta-label">모집 인원</span>
+                    <span class="meta-value">8명</span>
+                </div>
+
+                <div class="meta-item">
+                    <span class="meta-label">모집 대상</span>
+                    <span class="meta-value">댄서 · 안무가</span>
+                </div>
+
+                <div class="meta-item">
+                    <span class="meta-label">활동 지역</span>
+                    <span class="meta-value">대전</span>
+                </div>
+
+                <div class="meta-item">
+                    <span class="meta-label">모집 마감</span>
+                    <span class="meta-value">2026.12.28</span>
+                </div>
+
+            </div>
+
+
+            <button class="detail-btn" type="button">
+                상세보기 →
+            </button>
+
+        </article>
+
+
+    </div>
+
+
+
+    <!-- EMPTY MESSAGE -->
+
+    <div class="empty-message" id="emptyMessage">
+
+        <h3>검색 결과가 없습니다.</h3>
+
+        <p>
+            다른 검색어나 조건으로 다시 검색해 보세요.
+        </p>
+
+    </div>
+
+
+    <div class="demo-notice">
+        * 현재 표시되는 프로젝트는 화면 구성 확인을 위한 예시 데이터이며 실제 모집 공고가 아닙니다.
+    </div>
+
+
+</section>
+
+</main>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div>
+        © 2026 AllOfDancer
+    </div>
+
+    <div>
+        DANCE · PEOPLE · OPPORTUNITY
+    </div>
+
+</footer>
+
+
+
+<!-- SCRIPT -->
+
+<script>
+
+
+/* MOBILE MENU */
+
+const menuToggle = document.getElementById("menuToggle");
+
+const mobileNav = document.getElementById("mobileNav");
+
+
+menuToggle.addEventListener("click", function() {
+
+    const isOpen =
+        menuToggle.getAttribute("aria-expanded") === "true";
+
+    menuToggle.setAttribute("aria-expanded", !isOpen);
+
+    mobileNav.classList.toggle("is-open", !isOpen);
+
+});
+
+
+mobileNav.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        mobileNav.classList.remove("is-open");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+    });
+
+});
+
+
+/* SEARCH AND FILTER */
+
+const searchInput = document.getElementById("searchInput");
+
+const searchBtn = document.getElementById("searchBtn");
+
+const categoryFilter = document.getElementById("categoryFilter");
+
+const regionFilter = document.getElementById("regionFilter");
+
+const statusFilter = document.getElementById("statusFilter");
+
+const projectCards = document.querySelectorAll(".project-card");
+
+const projectCount = document.getElementById("projectCount");
+
+const emptyMessage = document.getElementById("emptyMessage");
+
+
+function filterProjects() {
+
+    const keyword = searchInput.value.trim().toLowerCase();
+
+    const category = categoryFilter.value;
+
+    const region = regionFilter.value;
+
+    const status = statusFilter.value;
+
+
+    let visibleCount = 0;
+
+
+    projectCards.forEach(card => {
+
+        const text = card.textContent.toLowerCase();
+
+        const cardCategory = card.dataset.category;
+
+        const cardRegion = card.dataset.region;
+
+        const cardStatus = card.dataset.status;
+
+
+        const matchKeyword =
+            !keyword || text.includes(keyword);
+
+        const matchCategory =
+            !category || cardCategory === category;
+
+        const matchRegion =
+            !region || cardRegion === region;
+
+        const matchStatus =
+            !status || cardStatus === status;
+
+
+        const isVisible =
+            matchKeyword &&
+            matchCategory &&
+            matchRegion &&
+            matchStatus;
+
+
+        card.style.display = isVisible ? "flex" : "none";
+
+
+        if (isVisible) {
+            visibleCount++;
+        }
+
+    });
+
+
+    projectCount.textContent =
+        "TOTAL " + String(visibleCount).padStart(2, "0");
+
+
+    emptyMessage.style.display =
+        visibleCount === 0 ? "block" : "none";
+
+}
+
+
+/* SEARCH BUTTON */
+
+searchBtn.addEventListener("click", filterProjects);
+
+
+/* ENTER KEY */
+
+searchInput.addEventListener("keydown", function(e) {
+
+    if (e.key === "Enter") {
+        filterProjects();
+    }
+
+});
+
+
+/* FILTER CHANGE */
+
+categoryFilter.addEventListener("change", filterProjects);
+
+regionFilter.addEventListener("change", filterProjects);
+
+statusFilter.addEventListener("change", filterProjects);
+
+
+/* PROJECT DETAIL */
+
+document.querySelectorAll(".detail-btn").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        alert("프로젝트 상세 페이지는 다음 개발 단계에서 연결할 예정입니다.");
+
+    });
+
+});
+
+
+/* PROJECT REGISTER */
+
+function registerProject() {
+
+    alert("프로젝트 등록 기능은 모집자 회원 및 로그인 시스템 구축 후 연결할 예정입니다.");
+
+}
+
+
+</script>
+
+
+</body>
+</html>
