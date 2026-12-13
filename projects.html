@@ -1812,6 +1812,27 @@ categoryFilter.addEventListener("change", filterProjects);
 regionFilter.addEventListener("change", filterProjects);
 
 statusFilter.addEventListener("change", filterProjects);
+    
+    /* URL CATEGORY CONNECTION */
+
+const urlParams = new URLSearchParams(window.location.search);
+
+const selectedCategory = urlParams.get("category");
+
+if (
+    selectedCategory &&
+    Array.from(categoryFilter.options).some(
+        option => option.value === selectedCategory
+    )
+) {
+
+    categoryFilter.value = selectedCategory;
+
+}
+
+// 페이지 최초 로딩 시 필터 적용
+
+filterProjects();
 
 /* D-DAY AUTO CALCULATION */
 
