@@ -366,6 +366,12 @@ section[id] {
     gap: 20px;
 }
 
+  /* DANCER SECTION - 2 COLUMN */
+
+.dancer-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+  
 .card {
     display: block;
 
@@ -455,6 +461,12 @@ footer {
 /* MOBILE */
 
 @media (max-width: 768px) {
+  
+  /* MOBILE DANCER CARDS */
+
+.dancer-cards {
+    grid-template-columns: 1fr;
+}
 
     /* HEADER */
 
@@ -863,7 +875,9 @@ footer {
         당신에게 필요한 댄서와 안무가를 찾아보세요.
     </div>
 
-    <div class="cards">
+    <div class="cards dancer-cards">
+
+        <!-- DANCER -->
 
         <a href="dancers.html" class="card dancer-card">
 
@@ -882,6 +896,8 @@ footer {
         </a>
 
 
+        <!-- CHOREOGRAPHER -->
+
         <a href="choreographers.html" class="card">
 
             <div class="card-number">
@@ -898,27 +914,9 @@ footer {
 
         </a>
 
-
-        <div class="card">
-
-            <div class="card-number">
-                03 / PROJECT
-            </div>
-
-            <h3>프로젝트 찾기</h3>
-
-            <p>
-                공연, 영상, 광고 등
-                다양한 댄스 프로젝트를
-                확인해보세요.
-            </p>
-
-        </div>
-
     </div>
 
 </section>
-
 
 <!-- PROJECTS : 03 -->
 
