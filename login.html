@@ -330,6 +330,85 @@ main {
 
 /* LOGIN BUTTON */
 
+    /* SOCIAL LOGIN */
+
+.social-login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 16px;
+
+    margin: 0 0 25px;
+}
+
+.social-icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.social-icon svg {
+    width: 27px;
+    height: 27px;
+}
+
+/* NAVER */
+
+.social-naver {
+    background: #03C75A;
+}
+
+.social-naver svg {
+    width: 25px;
+    height: 25px;
+}
+
+/* KAKAO */
+
+.social-kakao {
+    background: #FEE500;
+}
+
+/* GOOGLE */
+
+.social-google {
+    background: #ffffff;
+}
+
+/* HOVER */
+
+.social-icon:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.05);
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .social-login {
+        gap: 14px;
+        margin-bottom: 23px;
+    }
+
+    .social-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+}
+
 .login-button {
 
     width: 100%;
@@ -689,14 +768,100 @@ footer {
 
 
 
-                <!-- BUTTON -->
+              <!-- SOCIAL LOGIN -->
 
-                <button
-                    type="submit"
-                    class="login-button"
-                >
-                    LOGIN
-                </button>
+<div class="social-login">
+
+    <!-- NAVER -->
+
+    <button
+        type="button"
+        class="social-icon social-naver"
+        aria-label="네이버 로그인"
+        title="네이버 로그인"
+    >
+
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path
+                d="M5 5 H12 L20 17 V5 H27 V27 H20 L12 15 V27 H5 Z"
+                fill="white"
+            />
+        </svg>
+
+    </button>
+
+
+    <!-- KAKAO -->
+
+    <button
+        type="button"
+        class="social-icon social-kakao"
+        aria-label="카카오 로그인"
+        title="카카오 로그인"
+    >
+
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+
+            <path
+                d="M16 4 C8.8 4 3 8.5 3 14.2 C3 18 5.6 21.3 9.5 23.1 L8.2 28 L14.1 24.4 C14.7 24.5 15.3 24.5 16 24.5 C23.2 24.5 29 20 29 14.2 C29 8.5 23.2 4 16 4Z"
+                fill="#191919"
+            />
+
+            <circle cx="11" cy="14" r="1.3" fill="#FEE500"/>
+            <circle cx="16" cy="14" r="1.3" fill="#FEE500"/>
+            <circle cx="21" cy="14" r="1.3" fill="#FEE500"/>
+
+        </svg>
+
+    </button>
+
+
+    <!-- GOOGLE -->
+
+    <button
+        type="button"
+        class="social-icon social-google"
+        aria-label="구글 로그인"
+        title="구글 로그인"
+    >
+
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+
+            <path
+                fill="#4285F4"
+                d="M43.6 24.5c0-1.4-.1-2.9-.4-4.3H24v8.1h11c-.5 2.6-2 4.8-4.2 6.3v5.3h6.8c4-3.7 6-9.1 6-15.4z"
+            />
+
+            <path
+                fill="#34A853"
+                d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.8-5.3c-1.8 1.2-4 1.9-6.7 1.9-5.2 0-9.6-3.5-11.2-8.2H5.8v5.5C9.2 39.6 16.1 44 24 44z"
+            />
+
+            <path
+                fill="#FBBC05"
+                d="M12.8 27.6c-.4-1.2-.7-2.4-.7-3.6s.3-2.5.7-3.6v-5.5H5.8C4.4 17.6 3.5 20.7 3.5 24s.9 6.4 2.3 9.1l7-5.5z"
+            />
+
+            <path
+                fill="#EA4335"
+                d="M24 12.2c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6.2 29.5 4 24 4 16.1 4 9.2 8.4 5.8 14.9l7 5.5c1.6-4.7 6-8.2 11.2-8.2z"
+            />
+
+        </svg>
+
+    </button>
+
+</div>
+
+
+<!-- LOGIN BUTTON -->
+
+<button
+    type="submit"
+    class="login-button"
+>
+    LOGIN
+</button>
 
 
             </form>
