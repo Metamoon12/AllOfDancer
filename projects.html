@@ -474,6 +474,17 @@ main {
 
 /* STATUS */
 
+.card-top {
+    align-items: flex-start;
+}
+
+.card-status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 7px;
+}
+
 .status {
 
     padding: 6px 10px;
@@ -488,27 +499,64 @@ main {
 
 }
 
+/* 모집 중 - GREEN */
+
 .status.recruiting {
 
-    background: rgba(255,60,0,0.12);
-    color: #ff6338;
+    background: rgba(46,204,113,0.13);
+
+    color: #2ecc71;
+
+    border: 1px solid rgba(46,204,113,0.2);
 
 }
+
+/* 마감 임박 - ORANGE */
 
 .status.urgent {
 
-    background: rgba(255,60,0,0.2);
-    color: #ff3c00;
+    background: rgba(255,60,0,0.12);
+
+    color: #ff6338;
+
+    border: 1px solid rgba(255,60,0,0.2);
 
 }
+
+/* 모집 마감 - GRAY */
 
 .status.closed {
 
     background: #222;
-    color: #777;
+
+    color: #888;
+
+    border: 1px solid #333;
 
 }
 
+
+/* D-DAY */
+
+.dday {
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    color: #aaa;
+
+    letter-spacing: 0.5px;
+
+}
+
+.dday.is-today {
+    color: #ff3c00;
+}
+
+.dday.is-expired {
+    color: #666;
+}
 
 /* CARD TITLE */
 
@@ -1145,18 +1193,25 @@ footer {
             data-status="recruiting"
         >
 
-            <div class="card-top">
+           <div class="card-top">
 
-                <div class="category">
-                    PERFORMANCE
-                </div>
+    <div class="category">
+        PERFORMANCE
+    </div>
 
-                <div class="status recruiting">
-                    RECRUITING
-                </div>
+    <div class="card-status">
 
-            </div>
+        <div class="status recruiting">
+            모집 중
+        </div>
 
+        <div class="dday" data-deadline="2026-12-20">
+            D-DAY
+        </div>
+
+    </div>
+
+</div>
 
             <h3>
                 연말 브랜드 쇼케이스<br>
@@ -1210,17 +1265,25 @@ footer {
             data-status="urgent"
         >
 
-            <div class="card-top">
+           <div class="card-top">
 
-                <div class="category">
-                    MUSIC VIDEO
-                </div>
+    <div class="category">
+        MUSIC VIDEO
+    </div>
 
-                <div class="status urgent">
-                    URGENT
-                </div>
+    <div class="card-status">
 
-            </div>
+        <div class="status urgent">
+            마감 임박
+        </div>
+
+        <div class="dday" data-deadline="2026-12-17">
+            D-DAY
+        </div>
+
+    </div>
+
+</div>
 
 
             <h3>
@@ -1275,17 +1338,25 @@ footer {
             data-status="recruiting"
         >
 
-            <div class="card-top">
+           <div class="card-top">
 
-                <div class="category">
-                    CHOREOGRAPHY
-                </div>
+    <div class="category">
+        CHOREOGRAPHY
+    </div>
 
-                <div class="status recruiting">
-                    RECRUITING
-                </div>
+    <div class="card-status">
 
-            </div>
+        <div class="status recruiting">
+            모집 중
+        </div>
+
+        <div class="dday" data-deadline="2027-01-05">
+            D-DAY
+        </div>
+
+    </div>
+
+</div>
 
 
             <h3>
@@ -1342,16 +1413,23 @@ footer {
 
             <div class="card-top">
 
-                <div class="category">
-                    CLASS
-                </div>
+    <div class="category">
+        CLASS
+    </div>
 
-                <div class="status recruiting">
-                    RECRUITING
-                </div>
+    <div class="card-status">
 
-            </div>
+        <div class="status recruiting">
+            모집 중
+        </div>
 
+        <div class="dday" data-deadline="2027-01-12">
+            D-DAY
+        </div>
+
+    </div>
+
+</div>
 
             <h3>
                 청소년 K-POP 댄스<br>
@@ -1407,15 +1485,23 @@ footer {
 
             <div class="card-top">
 
-                <div class="category">
-                    ADVERTISEMENT
-                </div>
+    <div class="category">
+        ADVERTISEMENT
+    </div>
 
-                <div class="status closed">
-                    CLOSED
-                </div>
+    <div class="card-status">
 
-            </div>
+        <div class="status closed">
+            모집 마감
+        </div>
+
+        <div class="dday" data-deadline="2026-12-10">
+            D-DAY
+        </div>
+
+    </div>
+
+</div>
 
 
             <h3>
@@ -1470,18 +1556,25 @@ footer {
             data-status="recruiting"
         >
 
-            <div class="card-top">
+           <div class="card-top">
 
-                <div class="category">
-                    PERFORMANCE
-                </div>
+    <div class="category">
+        PERFORMANCE
+    </div>
 
-                <div class="status recruiting">
-                    RECRUITING
-                </div>
+    <div class="card-status">
 
-            </div>
+        <div class="status recruiting">
+            모집 중
+        </div>
 
+        <div class="dday" data-deadline="2026-12-28">
+            D-DAY
+        </div>
+
+    </div>
+
+</div>
 
             <h3>
                 겨울 시즌 스트릿댄스<br>
@@ -1714,7 +1807,101 @@ regionFilter.addEventListener("change", filterProjects);
 
 statusFilter.addEventListener("change", filterProjects);
 
+/* D-DAY AUTO CALCULATION */
 
+function updateProjectDDay() {
+
+    const today = new Date();
+
+    today.setHours(0, 0, 0, 0);
+
+    document.querySelectorAll(".dday").forEach(element => {
+
+        const deadline = new Date(
+            element.dataset.deadline + "T00:00:00"
+        );
+
+        const card = element.closest(".project-card");
+
+        const statusBadge = card.querySelector(".status");
+
+        deadline.setHours(0, 0, 0, 0);
+
+        const diff = Math.round(
+            (deadline - today) / (1000 * 60 * 60 * 24)
+        );
+
+        element.classList.remove(
+            "is-today",
+            "is-expired"
+        );
+
+
+        // 이미 모집 마감된 프로젝트
+
+        if (card.dataset.status === "closed") {
+
+            element.textContent = "모집 종료";
+
+            element.classList.add("is-expired");
+
+            return;
+
+        }
+
+
+        // 마감일이 지난 프로젝트
+
+        if (diff < 0) {
+
+            element.textContent = "마감 종료";
+
+            element.classList.add("is-expired");
+
+            // 모집 상태도 자동 마감 처리
+
+            card.dataset.status = "closed";
+
+            statusBadge.classList.remove(
+                "recruiting",
+                "urgent"
+            );
+
+            statusBadge.classList.add("closed");
+
+            statusBadge.textContent = "모집 마감";
+
+        }
+
+
+        // 오늘 마감
+
+        else if (diff === 0) {
+
+            element.textContent = "D-DAY";
+
+            element.classList.add("is-today");
+
+        }
+
+
+        // 마감일까지 남은 날짜
+
+        else {
+
+            element.textContent = "D-" + diff;
+
+        }
+
+    });
+
+}
+
+
+// 페이지 로딩 시 실행
+
+updateProjectDDay();
+    
 /* PROJECT DETAIL */
 
 document.querySelectorAll(".detail-btn").forEach(button => {
