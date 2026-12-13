@@ -786,7 +786,124 @@ footer {
     color: #ff3c00;
     transform: translateY(-3px);
 }
-  
+
+  /* =================================
+   MOBILE PROJECT LAYOUT FIX
+================================= */
+
+@media (max-width: 768px) {
+
+    /* 화면 좌우 넘침 방지 */
+
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* PROJECT SECTION */
+
+    #projects {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 6%;
+        padding-right: 6%;
+        overflow: hidden;
+    }
+
+    /* 프로젝트 카드 1열 배치 */
+
+    #projects .project-category-cards {
+        display: grid;
+
+        grid-template-columns: minmax(0, 1fr);
+
+        width: 100%;
+        gap: 14px;
+    }
+
+    /* 카드 크기 고정 */
+
+    #projects .project-category-cards .card {
+
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+
+        padding: 28px 22px;
+
+        box-sizing: border-box;
+
+    }
+
+    /* 카드 내부 글자 넘침 방지 */
+
+    #projects .project-category-cards .card-number,
+    #projects .project-category-cards h3,
+    #projects .project-category-cards p {
+
+        max-width: 100%;
+
+        overflow-wrap: anywhere;
+        word-break: normal;
+
+    }
+
+    /* 영문 제목 크기 조정 */
+
+    #projects .project-category-cards h3 {
+
+        font-size: clamp(17px, 5vw, 22px);
+
+        line-height: 1.2;
+
+        letter-spacing: -0.04em;
+
+    }
+
+    /* 카테고리 번호 */
+
+    #projects .project-category-cards .card-number {
+
+        font-size: 11px;
+
+        letter-spacing: 0.2px;
+
+    }
+
+    /* 카드 설명 */
+
+    #projects .project-category-cards p {
+
+        font-size: 14px;
+
+        line-height: 1.7;
+
+    }
+
+    /* 전체 프로젝트 버튼 */
+
+    #projects .project-all-wrap {
+
+        width: 100%;
+
+        margin-top: 30px;
+
+    }
+
+    #projects .project-all-btn {
+
+        width: 100%;
+        max-width: 100%;
+
+        min-height: 50px;
+
+        box-sizing: border-box;
+
+    }
+
+}
 </style>
 </head>
 
