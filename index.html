@@ -652,6 +652,21 @@ footer {
         font-size: 14px;
         line-height: 1.8;
     }
+  
+  /* MOBILE PROJECT CATEGORY */
+
+.project-category-cards {
+    grid-template-columns: 1fr;
+}
+
+.project-all-wrap {
+    margin-top: 30px;
+}
+
+.project-all-btn {
+    width: 100%;
+    min-height: 50px;
+}
 
     /* ABOUT */
 
@@ -735,6 +750,43 @@ footer {
     color: inherit;
 }
 
+  /* PROJECT CATEGORY */
+
+.project-category-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.project-all-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 45px;
+}
+
+.project-all-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px 35px;
+
+    border: 1px solid #444;
+    border-radius: 4px;
+
+    color: white;
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.project-all-btn:hover {
+    border-color: #ff3c00;
+    color: #ff3c00;
+    transform: translateY(-3px);
+}
+  
 </style>
 </head>
 
@@ -918,7 +970,7 @@ footer {
 
 </section>
 
-<!-- PROJECTS : 03 -->
+<!-- PROJECTS -->
 
 <section id="projects">
 
@@ -927,57 +979,130 @@ footer {
     </div>
 
     <div class="section-sub">
-        새로운 프로젝트가 이곳에서 시작됩니다.
+        새로운 프로젝트와 다양한 활동 기회를 발견하세요.
     </div>
 
-    <div class="cards">
+    <div class="cards project-category-cards">
 
-        <div class="card">
+
+        <!-- PERFORMANCE -->
+
+        <a href="projects.html?category=performance" class="card">
 
             <div class="card-number">
-                PROJECT 01
+                01 / PERFORMANCE
             </div>
 
             <h3>PERFORMANCE</h3>
 
             <p>
-                공연 및 무대 퍼포먼스
-                프로젝트를 위한 댄서 모집
+                공연 및 무대 퍼포먼스,
+                다양한 이벤트와 공연 프로젝트
             </p>
 
-        </div>
+        </a>
 
 
-        <div class="card">
+        <!-- MUSIC VIDEO -->
+
+        <a href="projects.html?category=music-video" class="card">
 
             <div class="card-number">
-                PROJECT 02
+                02 / MUSIC VIDEO
             </div>
 
-            <h3>VIDEO</h3>
+            <h3>MUSIC VIDEO</h3>
 
             <p>
-                뮤직비디오, 콘텐츠 및
-                영상 촬영 프로젝트
+                뮤직비디오, 영상 촬영 및
+                콘텐츠 제작 프로젝트
             </p>
 
-        </div>
+        </a>
 
 
-        <div class="card">
+        <!-- ADVERTISEMENT -->
+
+        <a href="projects.html?category=advertisement" class="card">
 
             <div class="card-number">
-                PROJECT 03
+                03 / ADVERTISEMENT
+            </div>
+
+            <h3>ADVERTISEMENT</h3>
+
+            <p>
+                브랜드 광고, 홍보 영상 및
+                다양한 상업 프로젝트
+            </p>
+
+        </a>
+
+
+        <!-- CHOREOGRAPHY -->
+
+        <a href="projects.html?category=choreography" class="card">
+
+            <div class="card-number">
+                04 / CHOREOGRAPHY
+            </div>
+
+            <h3>CHOREOGRAPHY</h3>
+
+            <p>
+                아티스트 안무 제작 및
+                퍼포먼스 디렉팅 프로젝트
+            </p>
+
+        </a>
+
+
+        <!-- CLASS -->
+
+        <a href="projects.html?category=class" class="card">
+
+            <div class="card-number">
+                05 / CLASS
             </div>
 
             <h3>CLASS</h3>
 
             <p>
-                새로운 클래스와
-                댄스 교육 프로그램
+                댄스 강의, 교육 프로그램 및
+                워크숍 프로젝트
             </p>
 
-        </div>
+        </a>
+
+
+        <!-- OTHER -->
+
+        <a href="projects.html?category=other" class="card">
+
+            <div class="card-number">
+                06 / OTHER
+            </div>
+
+            <h3>OTHER</h3>
+
+            <p>
+                위 분류에 포함되지 않는
+                다양한 댄스 관련 프로젝트
+            </p>
+
+        </a>
+
+
+    </div>
+
+
+    <!-- VIEW ALL -->
+
+    <div class="project-all-wrap">
+
+        <a href="projects.html" class="project-all-btn">
+            VIEW ALL PROJECTS →
+        </a>
 
     </div>
 
