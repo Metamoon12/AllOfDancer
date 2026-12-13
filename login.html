@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<meta name="theme-color" content="#050505">
+
+<link rel="icon" type="image/png" href="/favicon.png?v=1">
+<link rel="apple-touch-icon" href="/favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+
+<title>LOGIN | AllOfDancer</title>
+
+
+<style>
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: #050505;
+    color: white;
+
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+
+/* HEADER */
+
+header {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6%;
+
+    z-index: 100;
+
+    background: rgba(0,0,0,0.55);
+
+    backdrop-filter: blur(10px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+
+}
+
+
+/* LOGO */
+
+.logo {
+
+    font-size: 24px;
+    font-weight: 900;
+
+    letter-spacing: -1px;
+
+    color: white;
+    text-decoration: none;
+
+    white-space: nowrap;
+
+}
+
+.logo span {
+    color: #ff3c00;
+}
+
+
+/* HOME LINK */
+
+.home-link {
+
+    color: #aaa;
+
+    font-size: 13px;
+
+    text-decoration: none;
+
+    transition: 0.3s;
+
+}
+
+.home-link:hover {
+    color: #ff3c00;
+}
+
+
+/* MAIN */
+
+main {
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 120px 20px 60px;
+
+    background:
+
+        radial-gradient(
+            ellipse at 50% 20%,
+            rgba(255,255,255,0.08),
+            transparent 55%
+        ),
+
+        #050505;
+
+}
+
+
+/* LOGIN CONTAINER */
+
+.login-container {
+
+    width: 100%;
+    max-width: 440px;
+
+    text-align: center;
+
+}
+
+
+/* TITLE */
+
+.login-title {
+
+    margin-bottom: 40px;
+
+}
+
+.login-title .small-title {
+
+    color: #ff3c00;
+
+    font-size: 11px;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 18px;
+
+}
+
+.login-title h1 {
+
+    font-family: 'Arimo', Arial, sans-serif;
+
+    font-size: 48px;
+
+    font-weight: 700;
+
+    letter-spacing: -2px;
+
+    margin-bottom: 15px;
+
+}
+
+.login-title p {
+
+    color: #777;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+}
+
+
+/* LOGIN BOX */
+
+.login-box {
+
+    background: #0d0d0d;
+
+    border: 1px solid #252525;
+
+    padding: 40px;
+
+    text-align: left;
+
+}
+
+
+/* INPUT GROUP */
+
+.input-group {
+
+    margin-bottom: 22px;
+
+}
+
+.input-group label {
+
+    display: block;
+
+    font-size: 13px;
+
+    color: #ccc;
+
+    margin-bottom: 10px;
+
+}
+
+
+.input-group input {
+
+    width: 100%;
+
+    height: 52px;
+
+    padding: 0 16px;
+
+    background: #151515;
+
+    border: 1px solid #333;
+
+    border-radius: 4px;
+
+    color: white;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.3s;
+
+}
+
+
+.input-group input::placeholder {
+    color: #555;
+}
+
+
+.input-group input:focus {
+
+    border-color: #ff3c00;
+
+    background: #191919;
+
+}
+
+
+/* LOGIN OPTIONS */
+
+.login-options {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin: 5px 0 28px;
+
+    font-size: 12px;
+
+    color: #888;
+
+}
+
+
+.remember {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    cursor: pointer;
+
+}
+
+.remember input {
+
+    accent-color: #ff3c00;
+
+}
+
+
+/* PASSWORD LINK */
+
+.text-link {
+
+    color: #888;
+
+    text-decoration: none;
+
+    transition: 0.3s;
+
+}
+
+.text-link:hover {
+    color: #ff3c00;
+}
+
+
+/* LOGIN BUTTON */
+
+.login-button {
+
+    width: 100%;
+
+    height: 54px;
+
+    border: none;
+
+    border-radius: 4px;
+
+    background: #ff3c00;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+.login-button:hover {
+
+    background: #ff5722;
+
+    transform: translateY(-2px);
+
+}
+
+
+/* DIVIDER */
+
+.divider {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin: 30px 0;
+
+    color: #555;
+
+    font-size: 11px;
+
+}
+
+.divider::before,
+.divider::after {
+
+    content: "";
+
+    flex: 1;
+
+    height: 1px;
+
+    background: #292929;
+
+}
+
+
+/* SIGNUP */
+
+.signup-area {
+
+    text-align: center;
+
+    font-size: 13px;
+
+    color: #888;
+
+}
+
+.signup-area a {
+
+    color: white;
+
+    font-weight: bold;
+
+    text-decoration: none;
+
+    margin-left: 5px;
+
+    transition: 0.3s;
+
+}
+
+.signup-area a:hover {
+    color: #ff3c00;
+}
+
+
+/* BOTTOM TEXT */
+
+.bottom-text {
+
+    margin-top: 35px;
+
+    color: #444;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* FOOTER */
+
+footer {
+
+    padding: 25px 6%;
+
+    border-top: 1px solid #222;
+
+    color: #444;
+
+    font-size: 11px;
+
+    text-align: center;
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    header {
+
+        height: 65px;
+
+        padding: 0 5%;
+
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    main {
+
+        padding: 105px 20px 50px;
+
+    }
+
+    .login-container {
+        max-width: 420px;
+    }
+
+    .login-title {
+        margin-bottom: 32px;
+    }
+
+    .login-title h1 {
+        font-size: 42px;
+    }
+
+    .login-title .small-title {
+        font-size: 10px;
+        letter-spacing: 4px;
+    }
+
+    .login-title p {
+        font-size: 13px;
+    }
+
+    .login-box {
+        padding: 30px 22px;
+    }
+
+    .input-group input {
+        height: 50px;
+        font-size: 14px;
+    }
+
+    .login-button {
+        height: 52px;
+    }
+
+    .bottom-text {
+        font-size: 10px;
+    }
+
+    footer {
+        padding: 22px 5%;
+    }
+
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+    .login-title h1 {
+        font-size: 36px;
+    }
+
+    .login-box {
+        padding: 25px 18px;
+    }
+
+    .login-options {
+        font-size: 11px;
+    }
+
+}
+
+
+/* TOUCH */
+
+@media (hover: none) {
+
+    .login-button:hover {
+        transform: none;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <a href="/" class="logo">
+        AllOf<span>Dancer</span>
+    </a>
+
+    <a href="/" class="home-link">
+        BACK TO HOME
+    </a>
+
+</header>
+
+
+
+<!-- LOGIN -->
+
+<main>
+
+    <div class="login-container">
+
+
+        <!-- TITLE -->
+
+        <div class="login-title">
+
+            <div class="small-title">
+                ALL OF DANCER
+            </div>
+
+            <h1>WELCOME BACK.</h1>
+
+            <p>
+                AllOfDancer에 오신 것을 환영합니다.<br>
+                계정에 로그인해 주세요.
+            </p>
+
+        </div>
+
+
+
+        <!-- LOGIN BOX -->
+
+        <div class="login-box">
+
+            <form id="loginForm">
+
+
+                <!-- EMAIL -->
+
+                <div class="input-group">
+
+                    <label for="email">
+                        이메일
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="이메일을 입력하세요"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="input-group">
+
+                    <label for="password">
+                        비밀번호
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="비밀번호를 입력하세요"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- OPTIONS -->
+
+                <div class="login-options">
+
+                    <label class="remember">
+
+                        <input type="checkbox">
+
+                        로그인 상태 유지
+
+                    </label>
+
+
+                    <a href="#" class="text-link" id="forgotPassword">
+                        비밀번호 찾기
+                    </a>
+
+                </div>
+
+
+
+                <!-- BUTTON -->
+
+                <button
+                    type="submit"
+                    class="login-button"
+                >
+                    LOGIN
+                </button>
+
+
+            </form>
+
+
+
+            <!-- DIVIDER -->
+
+            <div class="divider">
+                OR
+            </div>
+
+
+
+            <!-- SIGNUP -->
+
+            <div class="signup-area">
+
+                아직 계정이 없으신가요?
+
+                <a href="#" id="signupLink">
+                    회원가입
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- BOTTOM -->
+
+        <div class="bottom-text">
+
+            DANCE · PEOPLE · OPPORTUNITY
+
+        </div>
+
+
+    </div>
+
+</main>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 AllOfDancer
+
+</footer>
+
+
+
+<!-- SCRIPT -->
+
+<script>
+
+const loginForm = document.getElementById("loginForm");
+
+loginForm.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    alert("현재 로그인 화면만 제작된 상태입니다.\n실제 로그인 기능은 추후 연결할 예정입니다.");
+
+});
+
+
+document.getElementById("forgotPassword").addEventListener("click", function(e) {
+
+    e.preventDefault();
+
+    alert("비밀번호 찾기 기능은 준비 중입니다.");
+
+});
+
+
+document.getElementById("signupLink").addEventListener("click", function(e) {
+
+    e.preventDefault();
+
+    alert("회원가입 기능은 준비 중입니다.");
+
+});
+
+</script>
+
+
+</body>
+
+</html>
