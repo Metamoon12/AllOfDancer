@@ -6,12 +6,13 @@ export default {
 
     /* =========================
        DANCERS API
-       기존 기능 유지
     ========================= */
 
     if (url.pathname === "/api/dancers") {
 
       try {
+
+        /* DANCER LIST */
 
         if (request.method === "GET") {
 
@@ -27,98 +28,107 @@ export default {
         }
 
 
-if (request.method === "POST") {
+        /* DANCER REGISTER */
 
-    const data = await request.json();
+        if (request.method === "POST") {
 
-    const stageName = String(data.stage_name || "").trim();
+          const data = await request.json();
 
-    if (!stageName) {
-        return Response.json({
-            success: false,
-            error: "활동명을 입력해주세요."
-        }, {
-            status: 400
-        });
-    }
+          const stageName = String(data.stage_name || "").trim();
 
-    /* 활동명 기반 slug 생성 */
+          if (!stageName) {
 
-    let baseSlug = stageName
-        .toLowerCase()
-        .normalize("NFKC")
-        .replace(/\s+/g, "-")
-        .replace(/[^\p{L}\p{N}-]/gu, "")
-        .replace(/-+/g, "-")
-        .replace(/^-|-$/g, "");
+            return Response.json({
+              success: false,
+              error: "활동명을 입력해주세요."
+            }, {
+              status: 400
+            });
 
-    if (!baseSlug) {
-        baseSlug = "dancer";
-    }
+          }
 
-    /* 동일 활동명 확인 */
 
-    const { results: sameNameDancers } =
-        await env.DB
-            .prepare(`
+          /* SLUG GENERATION */
+
+          let baseSlug = stageName
+            .toLowerCase()
+            .normalize("NFKC")
+            .replace(/\s+/g, "-")
+            .replace(/[^\p{L}\p{N}-]/gu, "")
+            .replace(/-+/g, "-")
+            .replace(/^-|-$/g, "");
+
+          if (!baseSlug) {
+            baseSlug = "dancer";
+          }
+
+
+          /* SAME NAME CHECK */
+
+          const { results: sameNameDancers } =
+            await env.DB
+              .prepare(`
                 SELECT id
                 FROM dancers
                 WHERE LOWER(TRIM(stage_name)) = LOWER(TRIM(?))
-            `)
-            .bind(stageName)
-            .all();
+              `)
+              .bind(stageName)
+              .all();
 
-    let suffix = sameNameDancers.length + 1;
 
-    let slug = sameNameDancers.length === 0
-        ? baseSlug
-        : `${baseSlug}-${suffix}`;
+          let suffix = sameNameDancers.length + 1;
 
-    /* slug 중복 확인 */
+          let slug = sameNameDancers.length === 0
+            ? baseSlug
+            : `${baseSlug}-${suffix}`;
 
-    while (true) {
 
-        const existingSlug =
-            await env.DB
+          /* SLUG DUPLICATE CHECK */
+
+          while (true) {
+
+            const existingSlug =
+              await env.DB
                 .prepare(`
-                    SELECT id
-                    FROM dancers
-                    WHERE slug = ?
-                    LIMIT 1
+                  SELECT id
+                  FROM dancers
+                  WHERE slug = ?
+                  LIMIT 1
                 `)
                 .bind(slug)
                 .first();
 
-        if (!existingSlug) break;
+            if (!existingSlug) break;
 
-        slug = `${baseSlug}-${++suffix}`;
+            slug = `${baseSlug}-${++suffix}`;
 
-    }
+          }
 
-    /* DATABASE INSERT */
 
-    const result =
-        await env.DB
-            .prepare(`
+          /* DATABASE INSERT */
+
+          const result =
+            await env.DB
+              .prepare(`
                 INSERT INTO dancers
                 (
-                    name,
-                    stage_name,
-                    slug,
-                    age,
-                    available_region,
-                    residence,
-                    main_genre,
-                    sub_genre,
-                    sns,
-                    career,
-                    introduction,
-                    profile_image,
-                    reference_video
+                  name,
+                  stage_name,
+                  slug,
+                  age,
+                  available_region,
+                  residence,
+                  main_genre,
+                  sub_genre,
+                  sns,
+                  career,
+                  introduction,
+                  profile_image,
+                  reference_video
                 )
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            `)
-            .bind(
+              `)
+              .bind(
                 data.name,
                 stageName,
                 slug,
@@ -132,99 +142,141 @@ if (request.method === "POST") {
                 data.introduction,
                 data.profile_image,
                 data.reference_video
-            )
-            .run();
+              )
+              .run();
 
-    return Response.json({
-        success: true,
-        id: result.meta.last_row_id,
-        slug: slug
-    });
 
-}
+          return Response.json({
 
-/* =========================
-   DANCER DETAIL API
-========================= */
+            success: true,
 
-const dancerMatch =
-    url.pathname.match(/^\/api\/dancers\/([^/]+)$/);
+            id: result.meta.last_row_id,
 
-if (dancerMatch) {
+            slug: slug
 
-    try {
-
-        if (request.method !== "GET") {
-
-            return new Response("Method Not Allowed", {
-                status: 405
-            });
+          });
 
         }
 
-        const identifier =
-            decodeURIComponent(dancerMatch[1]);
 
-        let dancer;
+        return new Response("Method Not Allowed", {
+          status: 405
+        });
 
-        /* 기존 숫자 ID 호환 */
 
-        if (/^\d+$/.test(identifier)) {
-
-            dancer =
-                await env.DB
-                    .prepare(`
-                        SELECT *
-                        FROM dancers
-                        WHERE id = ?
-                    `)
-                    .bind(Number(identifier))
-                    .first();
-
-        }
-
-        /* 활동명 slug 조회 */
-
-        else {
-
-            dancer =
-                await env.DB
-                    .prepare(`
-                        SELECT *
-                        FROM dancers
-                        WHERE slug = ?
-                    `)
-                    .bind(identifier)
-                    .first();
-
-        }
-
-        if (!dancer) {
-
-            return Response.json({
-                success: false,
-                error: "댄서 프로필을 찾을 수 없습니다."
-            }, {
-                status: 404
-            });
-
-        }
-
-        return Response.json(dancer);
-
-    } catch (error) {
+      } catch (error) {
 
         return Response.json({
-            success: false,
-            error: error.message
+
+          success: false,
+
+          error: error.message
+
         }, {
-            status: 500
+          status: 500
         });
+
+      }
 
     }
 
-}
-        
+
+    /* =========================
+       DANCER DETAIL API
+    ========================= */
+
+    const dancerMatch =
+      url.pathname.match(/^\/api\/dancers\/([^/]+)$/);
+
+
+    if (dancerMatch) {
+
+      try {
+
+        if (request.method !== "GET") {
+
+          return new Response("Method Not Allowed", {
+            status: 405
+          });
+
+        }
+
+
+        const identifier =
+          decodeURIComponent(dancerMatch[1]);
+
+        let dancer;
+
+
+        /* 기존 숫자 ID 조회 */
+
+        if (/^\d+$/.test(identifier)) {
+
+          dancer =
+            await env.DB
+              .prepare(`
+                SELECT *
+                FROM dancers
+                WHERE id = ?
+              `)
+              .bind(Number(identifier))
+              .first();
+
+        }
+
+
+        /* 활동명 SLUG 조회 */
+
+        else {
+
+          dancer =
+            await env.DB
+              .prepare(`
+                SELECT *
+                FROM dancers
+                WHERE slug = ?
+              `)
+              .bind(identifier)
+              .first();
+
+        }
+
+
+        if (!dancer) {
+
+          return Response.json({
+
+            success: false,
+
+            error: "댄서 프로필을 찾을 수 없습니다."
+
+          }, {
+            status: 404
+          });
+
+        }
+
+
+        return Response.json(dancer);
+
+
+      } catch (error) {
+
+        return Response.json({
+
+          success: false,
+
+          error: error.message
+
+        }, {
+          status: 500
+        });
+
+      }
+
+    }
+
+
     /* =========================
        PROJECTS API
     ========================= */
@@ -267,6 +319,7 @@ if (dancerMatch) {
             "deadline"
           ];
 
+
           for (const field of requiredFields) {
 
             if (
@@ -275,8 +328,11 @@ if (dancerMatch) {
             ) {
 
               return Response.json({
+
                 success: false,
+
                 error: `${field} 항목을 입력해주세요.`
+
               }, {
                 status: 400
               });
@@ -286,12 +342,13 @@ if (dancerMatch) {
           }
 
 
-          /* 모집 인원 */
+          /* RECRUIT COUNT */
 
           const recruitCount =
             data.recruit_count
               ? Number(data.recruit_count)
               : null;
+
 
           if (
             recruitCount !== null &&
@@ -299,8 +356,11 @@ if (dancerMatch) {
           ) {
 
             return Response.json({
+
               success: false,
+
               error: "모집 인원을 올바르게 입력해주세요."
+
             }, {
               status: 400
             });
@@ -308,15 +368,18 @@ if (dancerMatch) {
           }
 
 
-          /* 날짜 형식 확인 */
+          /* DATE VALIDATION */
 
           const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 
           if (!datePattern.test(data.deadline)) {
 
             return Response.json({
+
               success: false,
+
               error: "모집 마감일을 확인해주세요."
+
             }, {
               status: 400
             });
