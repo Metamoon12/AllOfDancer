@@ -3,6 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <script>
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
+  function handleInitialScroll() {
+
+    if (window.location.hash) {
+
+      const target = document.getElementById(
+        decodeURIComponent(window.location.hash.substring(1))
+      );
+
+      if (target) {
+
+        requestAnimationFrame(function() {
+
+          requestAnimationFrame(function() {
+
+            target.scrollIntoView({
+              behavior: 'auto',
+              block: 'start'
+            });
+
+          });
+
+        });
+
+      }
+
+    } else {
+
+      window.scrollTo(0, 0);
+
+    }
+
+  }
+
+  window.addEventListener('pageshow', handleInitialScroll);
+  window.addEventListener('load', handleInitialScroll);
+</script>
+    
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
@@ -57,6 +100,8 @@ header {
     border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
+/* LOGO */
+
 .logo {
     font-size: 24px;
     font-weight: 900;
@@ -64,20 +109,73 @@ header {
 
     text-decoration: none;
     color: white;
-    display: inline-block;
+
+    display: inline-flex;
+    align-items: center;
+
+    white-space: nowrap;
 }
 
 .logo span {
     color: #ff3c00;
 }
-.back {
-    color: #aaa;
+
+/* PC NAV */
+
+.desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.desktop-nav a {
+    color: #ddd;
     text-decoration: none;
     font-size: 14px;
     transition: 0.3s;
 }
 
-.back:hover {
+.desktop-nav a:hover {
+    color: #ff3c00;
+}
+
+/* MOBILE MENU */
+
+.mobile-nav {
+    display: none;
+}
+
+.menu-toggle {
+    display: none;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid rgba(255,255,255,0.15);
+    background: transparent;
+
+    border-radius: 5px;
+
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    gap: 6px;
+
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+
+    width: 21px;
+    height: 2px;
+
+    background: white;
+
+    transition: 0.3s;
+}
+    {
     color: #ff3c00;
 }
 
@@ -1184,6 +1282,118 @@ html, body {
     }
 
 }
+
+    /* =========================
+   RESPONSIVE HEADER
+========================= */
+
+@media (max-width: 768px) {
+
+    header {
+        height: 65px;
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    /* PC MENU HIDE */
+
+    .desktop-nav {
+        display: none;
+    }
+
+    /* HAMBURGER */
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    /* MOBILE NAV */
+
+    .mobile-nav {
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+
+        display: none;
+
+        flex-direction: column;
+        gap: 0;
+
+        padding: 10px 5% 15px;
+
+        background: rgba(5,5,5,0.97);
+        backdrop-filter: blur(15px);
+
+        border-bottom: 1px solid #222;
+    }
+
+    .mobile-nav.is-open {
+        display: flex;
+    }
+
+    .mobile-nav a {
+        display: block;
+
+        padding: 16px 5px;
+
+        color: #ddd;
+        text-decoration: none;
+
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+
+        font-size: 14px;
+    }
+
+    .mobile-nav a:hover {
+        color: #ff3c00;
+    }
+
+}
+
+/* TABLET OPTIMIZATION */
+
+@media (min-width: 601px) and (max-width: 768px) {
+
+    .hero {
+        padding: 140px 7% 70px;
+    }
+
+    section {
+        padding: 70px 7%;
+    }
+
+    .register {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .modal {
+        padding: 20px 10px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-content {
+        padding: 30px 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+}
+    
 </style>
 </head>
 
@@ -1195,16 +1405,61 @@ html, body {
 
 <header>
 
+    <!-- LOGO -->
+
     <a href="index.html" class="logo" aria-label="AllOfDancer 홈으로 이동">
         AllOf<span>Dancer</span>
     </a>
 
-    <a href="index.html" class="back">
-        ← BACK TO HOME
-    </a>
+
+    <!-- PC MENU -->
+
+    <nav class="desktop-nav">
+
+        <a href="index.html#about">ABOUT</a>
+
+        <a href="index.html#dancers">DANCERS</a>
+
+        <a href="index.html#projects">PROJECTS</a>
+
+        <a href="login.html">LOGIN</a>
+
+    </nav>
+
+
+    <!-- MOBILE MENU BUTTON -->
+
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="메뉴 열기"
+        aria-expanded="false"
+        aria-controls="mobileNav"
+        type="button"
+    >
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+
+    <!-- MOBILE MENU -->
+
+    <nav class="mobile-nav" id="mobileNav">
+
+        <a href="index.html#about">ABOUT</a>
+
+        <a href="index.html#dancers">DANCERS</a>
+
+        <a href="index.html#projects">PROJECTS</a>
+
+        <a href="login.html">LOGIN</a>
+
+    </nav>
 
 </header>
-
 
 <!-- HERO -->
 
@@ -2168,5 +2423,85 @@ loadProfiles();
 
 </script>
 
+    <!-- MOBILE MENU SCRIPT -->
+
+<script>
+
+const menuToggle = document.getElementById("menuToggle");
+
+const mobileNav = document.getElementById("mobileNav");
+
+
+/* 메뉴 열기 / 닫기 */
+
+menuToggle.addEventListener("click", function() {
+
+    const isOpen =
+        menuToggle.getAttribute("aria-expanded") === "true";
+
+    menuToggle.setAttribute("aria-expanded", !isOpen);
+
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "메뉴 열기" : "메뉴 닫기"
+    );
+
+    mobileNav.classList.toggle("is-open", !isOpen);
+
+});
+
+
+/* 메뉴 클릭 시 자동 닫기 */
+
+mobileNav.querySelectorAll("a").forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        mobileNav.classList.remove("is-open");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.setAttribute("aria-label", "메뉴 열기");
+
+    });
+
+});
+
+
+/* PC 화면으로 전환되면 메뉴 닫기 */
+
+window.addEventListener("resize", function() {
+
+    if (window.innerWidth > 768) {
+
+        mobileNav.classList.remove("is-open");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.setAttribute("aria-label", "메뉴 열기");
+
+    }
+
+});
+
+
+/* ESC 키로 메뉴 닫기 */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        mobileNav.classList.remove("is-open");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.setAttribute("aria-label", "메뉴 열기");
+
+    }
+
+});
+
+</script>
+    
 </body>
 </html>
