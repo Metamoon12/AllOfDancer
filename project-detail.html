@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<meta name="theme-color" content="#050505">
+
+<link rel="icon" type="image/png" href="/favicon.png?v=1">
+<link rel="apple-touch-icon" href="/favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+
+<title>AllOfDancer | Project</title>
+
+
+<style>
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+
+/* HEADER */
+
+header {
+    height: 80px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6%;
+
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(10px);
+
+    border-bottom: 1px solid #222;
+
+    z-index: 100;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+    text-decoration: none;
+    color: white;
+}
+
+.logo span {
+    color: #ff3c00;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.back {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.back:hover {
+    color: #ff3c00;
+}
+
+.share-btn {
+    background: transparent;
+    border: none;
+    color: #ff3c00;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+/* =========================
+   PROJECT PROFILE
+========================= */
+
+.profile-page {
+    padding: 150px 8% 100px;
+}
+
+.profile-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.profile-top {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 70px;
+    align-items: start;
+}
+
+
+/* PROJECT COVER */
+
+.project-cover {
+    width: 100%;
+    aspect-ratio: 1 / 1.2;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 35%,
+            rgba(255,60,0,0.2),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #222,
+            #080808
+        );
+
+    border: 1px solid #222;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.cover-small {
+    color: #ff3c00;
+    font-family: 'Arimo', sans-serif;
+    font-size: 13px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.cover-title {
+    font-family: 'Arimo', sans-serif;
+    font-size: clamp(45px, 6vw, 75px);
+    font-weight: 700;
+    letter-spacing: -4px;
+}
+
+.cover-title span {
+    color: transparent;
+    -webkit-text-stroke: 1px white;
+}
+
+.cover-bottom {
+    color: #666;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 25px;
+}
+
+
+/* BASIC INFO */
+
+.profile-label {
+    color: #ff3c00;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.profile-name {
+    font-size: clamp(35px, 5vw, 65px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 25px;
+    word-break: keep-all;
+}
+
+.project-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 12px;
+    font-size: 11px;
+    border-radius: 3px;
+    font-weight: bold;
+}
+
+.status.recruiting {
+    background: rgba(46,204,113,0.13);
+    color: #2ecc71;
+    border: 1px solid rgba(46,204,113,0.2);
+}
+
+.status.urgent {
+    background: rgba(255,60,0,0.12);
+    color: #ff6338;
+    border: 1px solid rgba(255,60,0,0.2);
+}
+
+.status.closed {
+    background: #222;
+    color: #888;
+    border: 1px solid #333;
+}
+
+.dday {
+    color: #aaa;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.dday.is-today {
+    color: #ff3c00;
+}
+
+.dday.is-expired {
+    color: #666;
+}
+
+
+/* INFO ROW */
+
+.info-row {
+    padding: 17px 0;
+    border-bottom: 1px solid #222;
+}
+
+.info-title {
+    color: #666;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 7px;
+}
+
+.info-value {
+    color: #ddd;
+    font-size: 14px;
+    line-height: 1.6;
+    word-break: break-word;
+}
+
+
+/* =========================
+   DETAIL
+========================= */
+
+.detail-section {
+    margin-top: 100px;
+    border-top: 1px solid #222;
+    padding-top: 70px;
+}
+
+.detail-box {
+    margin-bottom: 55px;
+}
+
+.detail-title {
+    color: #ff3c00;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.detail-content {
+    color: #aaa;
+    line-height: 1.9;
+    font-size: 14px;
+    white-space: pre-line;
+    word-break: break-word;
+}
+
+
+/* CONTACT */
+
+.contact-content {
+    color: #ddd;
+    font-size: 14px;
+    line-height: 1.8;
+    word-break: break-word;
+}
+
+
+/* REFERENCES */
+
+.reference-box {
+    border: 1px solid #222;
+    background: #0d0d0d;
+    padding: 25px;
+    color: #666;
+}
+
+.reference-link {
+    color: #ff3c00;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.reference-link:hover {
+    text-decoration: underline;
+}
+
+
+/* SHARE */
+
+.share-section {
+    margin-top: 80px;
+    padding-top: 30px;
+    border-top: 1px solid #222;
+}
+
+.share-page-btn {
+    width: 100%;
+    padding: 17px;
+
+    background: transparent;
+    border: 1px solid #444;
+
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.share-page-btn:hover {
+    border-color: #ff3c00;
+    color: #ff3c00;
+}
+
+
+/* ERROR */
+
+.error-page {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.error-page h1 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.error-page p {
+    color: #777;
+    line-height: 1.8;
+}
+
+.error-page a {
+    display: inline-block;
+    margin-top: 30px;
+    color: #ff3c00;
+    text-decoration: none;
+}
+
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid #222;
+    padding: 40px 8%;
+
+    color: #555;
+    font-size: 12px;
+
+    display: flex;
+    justify-content: space-between;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width: 800px) {
+
+    header {
+        height: 65px;
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .header-actions {
+        gap: 15px;
+    }
+
+    .back {
+        font-size: 10px;
+    }
+
+    .share-btn {
+        font-size: 10px;
+    }
+
+    .profile-top {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .project-cover {
+        max-width: 500px;
+        margin: auto;
+        aspect-ratio: 1 / 0.85;
+    }
+
+    .profile-page {
+        padding: 115px 7% 70px;
+    }
+
+    .profile-name {
+        font-size: 40px;
+    }
+
+    .detail-section {
+        margin-top: 70px;
+        padding-top: 45px;
+    }
+
+    .detail-content {
+        font-size: 13px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+}
+
+@media(max-width: 380px) {
+
+    .back {
+        font-size: 9px;
+    }
+
+    .header-actions {
+        gap: 10px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <a href="index.html" class="logo">
+        AllOf<span>Dancer</span>
+    </a>
+
+    <div class="header-actions">
+
+        <button
+            class="share-btn"
+            id="shareButton"
+            type="button"
+        >
+            SHARE ↗
+        </button>
+
+        <a href="projects.html" class="back">
+            ← BACK TO PROJECTS
+        </a>
+
+    </div>
+
+</header>
+
+
+
+<section class="profile-page">
+
+<div class="profile-container" id="profileContainer">
+
+
+<div class="profile-top">
+
+
+<!-- PROJECT COVER -->
+
+<div class="project-cover">
+
+    <div class="cover-small">
+        ALL OF DANCER
+    </div>
+
+    <div class="cover-title">
+        FIND YOUR<br>
+        <span>PROJECT.</span>
+    </div>
+
+    <div class="cover-bottom">
+        DANCE · PEOPLE · OPPORTUNITY
+    </div>
+
+</div>
+
+
+
+<!-- BASIC INFORMATION -->
+
+<div>
+
+    <div class="profile-label">
+        PROJECT INFORMATION
+    </div>
+
+    <div
+        class="profile-name"
+        id="projectTitle"
+    >
+        PROJECT
+    </div>
+
+
+    <div class="project-status">
+
+        <span
+            class="status recruiting"
+            id="projectStatus"
+        >
+            모집 중
+        </span>
+
+        <span
+            class="dday"
+            id="projectDday"
+        >
+            D-00
+        </span>
+
+    </div>
+
+
+    <div class="info-row">
+
+        <div class="info-title">
+            CATEGORY
+        </div>
+
+        <div class="info-value" id="category">
+            -
+        </div>
+
+    </div>
+
+
+    <div class="info-row">
+
+        <div class="info-title">
+            RECRUIT TARGET
+        </div>
+
+        <div class="info-value" id="target">
+            -
+        </div>
+
+    </div>
+
+
+    <div class="info-row">
+
+        <div class="info-title">
+            RECRUIT COUNT
+        </div>
+
+        <div class="info-value" id="recruitCount">
+            -
+        </div>
+
+    </div>
+
+
+    <div class="info-row">
+
+        <div class="info-title">
+            ACTIVITY AREA
+        </div>
+
+        <div class="info-value" id="region">
+            -
+        </div>
+
+    </div>
+
+
+    <div class="info-row">
+
+        <div class="info-title">
+            RECRUIT DEADLINE
+        </div>
+
+        <div class="info-value" id="deadline">
+            -
+        </div>
+
+    </div>
+
+
+    <div class="info-row">
+
+        <div class="info-title">
+            PROJECT DATE
+        </div>
+
+        <div class="info-value" id="projectDate">
+            -
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+
+
+<!-- DETAIL -->
+
+<div class="detail-section">
+
+
+<!-- ABOUT -->
+
+<div class="detail-box">
+
+    <div class="detail-title">
+        ABOUT
+    </div>
+
+    <div
+        class="detail-content"
+        id="description"
+    >
+        -
+    </div>
+
+</div>
+
+
+
+<!-- RECRUIT DETAILS -->
+
+<div class="detail-box">
+
+    <div class="detail-title">
+        RECRUIT DETAILS
+    </div>
+
+    <div
+        class="detail-content"
+        id="detail"
+    >
+        -
+    </div>
+
+</div>
+
+
+
+<!-- CONTACT -->
+
+<div class="detail-box">
+
+    <div class="detail-title">
+        CONTACT
+    </div>
+
+    <div
+        class="contact-content"
+        id="contact"
+    >
+        -
+    </div>
+
+</div>
+
+
+
+<!-- REFERENCES -->
+
+<div class="detail-box">
+
+    <div class="detail-title">
+        REFERENCES
+    </div>
+
+    <div class="reference-box" id="reference">
+
+        참고자료가 등록되면
+        이곳에서 확인할 수 있습니다.
+
+    </div>
+
+</div>
+
+
+</div>
+
+
+<!-- SHARE -->
+
+<div class="share-section">
+
+    <button
+        class="share-page-btn"
+        id="sharePageButton"
+        type="button"
+    >
+        프로젝트 공유하기 ↗
+    </button>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<footer>
+
+    <div>
+        © 2026 AllOfDancer
+    </div>
+
+    <div>
+        DANCE · PEOPLE · OPPORTUNITY
+    </div>
+
+</footer>
+
+
+
+<script>
+
+/* =========================
+   URL ID
+========================= */
+
+const params =
+    new URLSearchParams(window.location.search);
+
+const projectId =
+    params.get("id");
+
+
+/* CATEGORY */
+
+const categoryLabels = {
+
+    "performance": "PERFORMANCE",
+
+    "music-video": "MUSIC VIDEO",
+
+    "advertisement": "ADVERTISEMENT",
+
+    "choreography": "CHOREOGRAPHY",
+
+    "class": "CLASS",
+
+    "other": "OTHER"
+
+};
+
+
+/* DATE */
+
+function getDateDifference(dateString) {
+
+    if (!dateString) return null;
+
+    const today = new Date();
+
+    today.setHours(0, 0, 0, 0);
+
+    const deadline = new Date(
+        dateString + "T00:00:00"
+    );
+
+    if (isNaN(deadline.getTime())) return null;
+
+    return Math.round(
+        (deadline - today) / 86400000
+    );
+
+}
+
+
+function formatDate(dateString) {
+
+    if (!dateString) return "-";
+
+    return dateString.replaceAll("-", ".");
+
+}
+
+
+/* STATUS */
+
+function getProjectStatus(deadline) {
+
+    if (!deadline) {
+
+        return {
+            value: "recruiting",
+            label: "상시 모집"
+        };
+
+    }
+
+    const diff = getDateDifference(deadline);
+
+    if (diff === null) {
+
+        return {
+            value: "recruiting",
+            label: "모집 중"
+        };
+
+    }
+
+    if (diff < 0) {
+
+        return {
+            value: "closed",
+            label: "모집 마감"
+        };
+
+    }
+
+    if (diff <= 3) {
+
+        return {
+            value: "urgent",
+            label: "모집 임박"
+        };
+
+    }
+
+    return {
+        value: "recruiting",
+        label: "모집 중"
+    };
+
+}
+
+
+/* D-DAY */
+
+function renderDday(deadline) {
+
+    const element =
+        document.getElementById("projectDday");
+
+    const diff =
+        getDateDifference(deadline);
+
+    element.className = "dday";
+
+    if (diff === null) {
+
+        element.textContent = "마감일 없음";
+
+    }
+
+    else if (diff < 0) {
+
+        element.textContent = "마감 종료";
+
+        element.classList.add("is-expired");
+
+    }
+
+    else if (diff === 0) {
+
+        element.textContent = "D-DAY";
+
+        element.classList.add("is-today");
+
+    }
+
+    else {
+
+        element.textContent = "D-" + diff;
+
+    }
+
+}
+
+
+/* =========================
+   LOAD PROJECT
+========================= */
+
+async function loadProject() {
+
+    if (!projectId) {
+
+        showProjectNotFound();
+
+        return;
+
+    }
+
+
+    try {
+
+        const response = await fetch(
+            "/api/projects",
+            {
+                cache: "no-store"
+            }
+        );
+
+
+        if (!response.ok) {
+
+            throw new Error("프로젝트 조회 실패");
+
+        }
+
+
+        const projects = await response.json();
+
+
+        if (!Array.isArray(projects)) {
+
+            throw new Error("잘못된 프로젝트 데이터");
+
+        }
+
+
+        const project = projects.find(item =>
+
+            String(item.id) === String(projectId)
+
+        );
+
+
+        if (!project) {
+
+            showProjectNotFound();
+
+            return;
+
+        }
+
+
+        renderProject(project);
+
+
+    }
+
+    catch(error) {
+
+        console.error(
+            "프로젝트 조회 오류:",
+            error
+        );
+
+        showProjectNotFound();
+
+    }
+
+}
+
+
+/* =========================
+   RENDER PROJECT
+========================= */
+
+function renderProject(project) {
+
+
+    /* TITLE */
+
+    document.getElementById(
+        "projectTitle"
+    ).textContent =
+        project.title || "-";
+
+
+    document.title =
+        `${project.title || "Project"} | AllOfDancer`;
+
+
+    /* CATEGORY */
+
+    document.getElementById(
+        "category"
+    ).textContent =
+        categoryLabels[project.category] || "OTHER";
+
+
+    /* TARGET */
+
+    document.getElementById(
+        "target"
+    ).textContent =
+        project.target || "-";
+
+
+    /* RECRUIT COUNT */
+
+    document.getElementById(
+        "recruitCount"
+    ).textContent =
+        project.recruit_count
+            ? project.recruit_count + "명"
+            : "협의";
+
+
+    /* REGION */
+
+    document.getElementById(
+        "region"
+    ).textContent =
+        project.region || "-";
+
+
+    /* DEADLINE */
+
+    document.getElementById(
+        "deadline"
+    ).textContent =
+        project.deadline
+            ? formatDate(project.deadline)
+            : "상시 모집";
+
+
+    /* PROJECT DATE */
+
+    document.getElementById(
+        "projectDate"
+    ).textContent =
+        project.project_date
+            ? formatDate(project.project_date)
+            : "미정";
+
+
+    /* STATUS */
+
+    const status =
+        getProjectStatus(project.deadline);
+
+    const statusElement =
+        document.getElementById("projectStatus");
+
+    statusElement.className =
+        "status " + status.value;
+
+    statusElement.textContent =
+        status.label;
+
+
+    /* D-DAY */
+
+    renderDday(project.deadline);
+
+
+    /* ABOUT */
+
+    document.getElementById(
+        "description"
+    ).textContent =
+        project.description ||
+        "등록된 프로젝트 소개가 없습니다.";
+
+
+    /* DETAILS */
+
+    document.getElementById(
+        "detail"
+    ).textContent =
+        project.detail ||
+        "등록된 상세 모집 내용이 없습니다.";
+
+
+    /* CONTACT */
+
+    document.getElementById(
+        "contact"
+    ).textContent =
+        project.contact ||
+        "등록된 연락처가 없습니다.";
+
+
+    /* REFERENCES */
+
+    const reference =
+        document.getElementById("reference");
+
+    reference.innerHTML = "";
+
+
+    if (project.reference_url) {
+
+        try {
+
+            const url = new URL(
+                project.reference_url
+            );
+
+            if (
+                url.protocol === "https:" ||
+                url.protocol === "http:"
+            ) {
+
+                const link =
+                    document.createElement("a");
+
+                link.href = url.href;
+
+                link.target = "_blank";
+
+                link.rel = "noopener noreferrer";
+
+                link.className = "reference-link";
+
+                link.textContent =
+                    "참고자료 확인하기 →";
+
+                reference.appendChild(link);
+
+            }
+
+            else {
+
+                reference.textContent =
+                    "올바르지 않은 참고자료 주소입니다.";
+
+            }
+
+        }
+
+        catch {
+
+            reference.textContent =
+                "올바르지 않은 참고자료 주소입니다.";
+
+        }
+
+    }
+
+    else {
+
+        reference.textContent =
+            "등록된 참고자료가 없습니다.";
+
+    }
+
+}
+
+
+/* =========================
+   NOT FOUND
+========================= */
+
+function showProjectNotFound() {
+
+    document.getElementById(
+        "profileContainer"
+    ).innerHTML = `
+
+        <div class="error-page">
+
+            <h1>PROJECT NOT FOUND</h1>
+
+            <p>
+                존재하지 않거나 삭제된 프로젝트입니다.
+            </p>
+
+            <a href="projects.html">
+                ← 프로젝트 목록으로 돌아가기
+            </a>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================
+   SHARE
+========================= */
+
+async function shareProject() {
+
+    const shareData = {
+
+        title: document.title,
+
+        text: "AllOfDancer 프로젝트를 확인해보세요.",
+
+        url: window.location.href
+
+    };
+
+
+    try {
+
+        if (navigator.share) {
+
+            await navigator.share(shareData);
+
+        }
+
+        else {
+
+            await navigator.clipboard.writeText(
+                window.location.href
+            );
+
+            alert("프로젝트 주소가 복사되었습니다!");
+
+        }
+
+    }
+
+    catch(error) {
+
+        if (error.name === "AbortError") return;
+
+        try {
+
+            await navigator.clipboard.writeText(
+                window.location.href
+            );
+
+            alert("프로젝트 주소가 복사되었습니다!");
+
+        }
+
+        catch {
+
+            prompt(
+                "아래 주소를 복사해주세요.",
+                window.location.href
+            );
+
+        }
+
+    }
+
+}
+
+
+document.getElementById(
+    "shareButton"
+).addEventListener(
+    "click",
+    shareProject
+);
+
+
+document.getElementById(
+    "sharePageButton"
+).addEventListener(
+    "click",
+    shareProject
+);
+
+
+/* FIRST LOAD */
+
+loadProject();
+
+</script>
+
+
+</body>
+</html>
