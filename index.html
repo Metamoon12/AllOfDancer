@@ -7,13 +7,44 @@
     history.scrollRestoration = 'manual';
   }
 
-  window.addEventListener('pageshow', function() {
-    window.scrollTo(0, 0);
-  });
+  function handleInitialScroll() {
 
-  window.addEventListener('load', function() {
-    window.scrollTo(0, 0);
-  });
+    // URL에 이동할 위치가 있는지 확인
+    if (window.location.hash) {
+
+      const target = document.getElementById(
+        decodeURIComponent(window.location.hash.substring(1))
+      );
+
+      // 해당 영역으로 이동
+      if (target) {
+
+        requestAnimationFrame(function() {
+
+          requestAnimationFrame(function() {
+
+            target.scrollIntoView({
+              behavior: 'auto',
+              block: 'start'
+            });
+
+          });
+
+        });
+
+      }
+
+    } else {
+
+      // 별도 위치 지정이 없으면 메인 최상단으로 이동
+      window.scrollTo(0, 0);
+
+    }
+
+  }
+
+  window.addEventListener('pageshow', handleInitialScroll);
+  window.addEventListener('load', handleInitialScroll);
 </script>
 
 <script>
