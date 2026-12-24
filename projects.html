@@ -1650,35 +1650,55 @@ footer {
                 </div>
 
 
-                <!-- 모집 마감일 -->
+               <!-- 모집 마감일 -->
 
-                <div class="project-form-group">
+<div class="project-form-group">
 
-                    <label>
-                        모집 마감일 <span class="project-required">*</span>
-                    </label>
+    <label>
+        모집 마감일 <span class="project-required">*</span>
+    </label>
 
-                    <input
-                        type="date"
-                        id="projectDeadline"
-                        required
-                    >
+    <select id="projectDeadlineType" required>
 
-                </div>
+        <option value="date">날짜 지정</option>
+
+        <option value="always">상시</option>
+
+    </select>
+
+    <input
+        type="date"
+        id="projectDeadline"
+        max="9999-12-31"
+        required
+        style="margin-top:10px;"
+    >
+
+</div>
 
 
-                <!-- 프로젝트 진행일 -->
+               <!-- 프로젝트 진행일 -->
 
-                <div class="project-form-group">
+<div class="project-form-group">
 
-                    <label>프로젝트 진행일</label>
+    <label>프로젝트 진행일</label>
 
-                    <input
-                        type="date"
-                        id="projectDate"
-                    >
+    <select id="projectDateType">
 
-                </div>
+        <option value="date">날짜 지정</option>
+
+        <option value="undecided">미정</option>
+
+    </select>
+
+    <input
+        type="date"
+        id="projectDate"
+        max="9999-12-31"
+        style="margin-top:10px;"
+    >
+
+</div>
 
 
                 <!-- 연락처 -->
@@ -2411,8 +2431,23 @@ document.addEventListener("keydown", function(event) {
 
 
 /* =========================
-   DATE INPUT MINIMUM
+   DATE INPUT SETTINGS
 ========================= */
+
+const deadlineInput =
+    document.getElementById("projectDeadline");
+
+const projectDateInput =
+    document.getElementById("projectDate");
+
+const deadlineType =
+    document.getElementById("projectDeadlineType");
+
+const projectDateType =
+    document.getElementById("projectDateType");
+
+
+/* 오늘 날짜 */
 
 const todayString = (() => {
 
@@ -2429,10 +2464,55 @@ const todayString = (() => {
 })();
 
 
-document.getElementById("projectDeadline").min = todayString;
+/* 연도 4자리 제한 */
 
-document.getElementById("projectDate").min = todayString;
+deadlineInput.min = todayString;
+deadlineInput.max = "9999-12-31";
 
+projectDateInput.min = todayString;
+projectDateInput.max = "9999-12-31";
+
+
+/* 모집 마감일 선택 */
+
+function updateDeadlineField() {
+
+    const isAlways =
+        deadlineType.value === "always";
+
+    deadlineInput.style.display =
+        isAlways ? "none" : "block";
+
+    deadlineInput.required = !isAlways;
+
+}
+
+deadlineType.addEventListener(
+    "change",
+    updateDeadlineField
+);
+
+
+/* 프로젝트 진행일 선택 */
+
+function updateProjectDateField() {
+
+    const isUndecided =
+        projectDateType.value === "undecided";
+
+    projectDateInput.style.display =
+        isUndecided ? "none" : "block";
+
+}
+
+projectDateType.addEventListener(
+    "change",
+    updateProjectDateField
+);
+
+
+updateDeadlineField();
+updateProjectDateField();
 
 /* =========================
    PROJECT REGISTER API
