@@ -976,6 +976,271 @@ footer {
 
 }
 
+    /* =========================
+   PROJECT REGISTER MODAL
+========================= */
+
+.project-modal {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1000;
+
+    background: rgba(0,0,0,0.88);
+
+    backdrop-filter: blur(8px);
+
+    overflow-y: auto;
+
+    padding: 40px 15px;
+
+}
+
+.project-modal.is-open {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: flex-start;
+
+}
+
+.project-modal-content {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 760px;
+
+    padding: 45px;
+
+    background: #111;
+
+    border: 1px solid #333;
+
+}
+
+.project-modal-title {
+
+    font-size: 30px;
+
+    font-weight: 900;
+
+    margin-bottom: 10px;
+
+}
+
+.project-modal-sub {
+
+    color: #777;
+
+    font-size: 13px;
+
+    margin-bottom: 35px;
+
+}
+
+.project-modal-close {
+
+    position: absolute;
+
+    top: 15px;
+
+    right: 22px;
+
+    background: none;
+
+    border: none;
+
+    color: #777;
+
+    font-size: 32px;
+
+    cursor: pointer;
+
+}
+
+.project-modal-close:hover {
+
+    color: #ff3c00;
+
+}
+
+
+/* FORM GRID */
+
+.project-form-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+
+}
+
+.project-form-group {
+
+    min-width: 0;
+
+}
+
+.project-form-group.full {
+
+    grid-column: 1 / -1;
+
+}
+
+.project-form-group label {
+
+    display: block;
+
+    font-size: 13px;
+
+    color: #ddd;
+
+    margin-bottom: 9px;
+
+}
+
+.project-form-group input,
+.project-form-group select,
+.project-form-group textarea {
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 14px;
+
+    background: #080808;
+
+    border: 1px solid #333;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    outline: none;
+
+    border-radius: 3px;
+
+}
+
+.project-form-group input:focus,
+.project-form-group select:focus,
+.project-form-group textarea:focus {
+
+    border-color: #ff3c00;
+
+}
+
+.project-form-group textarea {
+
+    min-height: 110px;
+
+    resize: vertical;
+
+    line-height: 1.7;
+
+}
+
+.project-form-group input::placeholder,
+.project-form-group textarea::placeholder {
+
+    color: #555;
+
+}
+
+.project-required {
+
+    color: #ff3c00;
+
+}
+
+.project-submit {
+
+    width: 100%;
+
+    margin-top: 30px;
+
+    padding: 17px;
+
+    background: #ff3c00;
+
+    border: none;
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+}
+
+.project-submit:hover {
+
+    background: #ff5722;
+
+}
+
+.project-submit:disabled {
+
+    opacity: 0.5;
+
+    cursor: wait;
+
+}
+
+
+/* MOBILE MODAL */
+
+@media (max-width: 768px) {
+
+    .project-modal {
+
+        padding: 15px 10px;
+
+    }
+
+    .project-modal-content {
+
+        padding: 35px 20px;
+
+    }
+
+    .project-modal-title {
+
+        font-size: 24px;
+
+    }
+
+    .project-form-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 17px;
+
+    }
+
+    .project-form-group.full {
+
+        grid-column: auto;
+
+    }
+
+}
+    
 </style>
 
 </head>
@@ -1154,18 +1419,17 @@ footer {
 
 
 
-        <select id="statusFilter">
+       <select id="statusFilter">
 
-            <option value="">전체 모집 상태</option>
+    <option value="">전체 모집 상태</option>
 
-            <option value="recruiting">모집 중</option>
+    <option value="recruiting">모집 중</option>
 
-            <option value="urgent">마감 임박</option>
+    <option value="urgent">모집 임박</option>
 
-            <option value="closed">모집 마감</option>
+    <option value="closed">모집 마감</option>
 
-        </select>
-
+</select>
 
     </div>
 
@@ -1187,446 +1451,8 @@ footer {
 
     <!-- PROJECT GRID -->
 
-    <div class="project-grid" id="projectGrid">
-
-
-        <!-- PROJECT 01 -->
-
-        <article
-            class="project-card"
-            data-category="performance"
-            data-region="서울"
-            data-status="recruiting"
-        >
-
-           <div class="card-top">
-
-    <div class="category">
-        PERFORMANCE
-    </div>
-
-    <div class="card-status">
-
-        <div class="status recruiting">
-            모집 중
-        </div>
-
-        <div class="dday" data-deadline="2026-12-20">
-            D-DAY
-        </div>
-
-    </div>
-
+  <div class="project-grid" id="projectGrid">
 </div>
-
-            <h3>
-                연말 브랜드 쇼케이스<br>
-                퍼포먼스 댄서 모집
-            </h3>
-
-            <p class="project-description">
-                브랜드 행사 무대에 참여할 퍼포먼스 댄서를 모집합니다.
-            </p>
-
-
-            <div class="project-meta">
-
-                <div class="meta-item">
-                    <span class="meta-label">모집 인원</span>
-                    <span class="meta-value">5명</span>
-                </div>
-
-                <div class="meta-item">
-                    <span class="meta-label">모집 대상</span>
-                    <span class="meta-value">댄서</span>
-                </div>
-
-                <div class="meta-item">
-                    <span class="meta-label">활동 지역</span>
-                    <span class="meta-value">서울</span>
-                </div>
-
-                <div class="meta-item">
-                    <span class="meta-label">모집 마감</span>
-                    <span class="meta-value">2026.12.20</span>
-                </div>
-
-            </div>
-
-
-            <button class="detail-btn" type="button">
-                상세보기 →
-            </button>
-
-        </article>
-
-
-
-        <!-- PROJECT 02 -->
-
-        <article
-            class="project-card"
-            data-category="music-video"
-            data-region="경기"
-            data-status="urgent"
-        >
-
-           <div class="card-top">
-
-    <div class="category">
-        MUSIC VIDEO
-    </div>
-
-    <div class="card-status">
-
-        <div class="status urgent">
-            마감 임박
-        </div>
-
-        <div class="dday" data-deadline="2026-12-17">
-            D-DAY
-        </div>
-
-    </div>
-
-</div>
-
-
-            <h3>
-                아티스트 뮤직비디오<br>
-                안무 및 출연자 모집
-            </h3>
-
-            <p class="project-description">
-                신규 아티스트 뮤직비디오 촬영에 참여할 인원을 모집합니다.
-            </p>
-
-
-            <div class="project-meta">
-
-                <div class="meta-item">
-                    <span class="meta-label">모집 인원</span>
-                    <span class="meta-value">4명</span>
-                </div>
-
-                <div class="meta-item">
-                    <span class="meta-label">모집 대상</span>
-                    <span class="meta-value">안무가 · 댄서</span>
-                </div>
-
-                <div class="meta-item">
-                    <span class="meta-label">활동 지역</span>
-                    <span class="meta-value">경기</span>
-                </div>
-
-                <div class="meta-item">
-                    <span class="meta-label">모집 마감</span>
-                    <span class="meta-value">2026.12.17</span>
-                </div>
-
-            </div>
-
-
-            <button class="detail-btn" type="button">
-                상세보기 →
-            </button>
-
-        </article>
-
-
-
-        <!-- PROJECT 03 -->
-
-        <article
-            class="project-card"
-            data-category="choreography"
-            data-region="서울"
-            data-status="recruiting"
-        >
-
-           <div class="card-top">
-
-    <div class="category">
-        CHOREOGRAPHY
-    </div>
-
-    <div class="card-status">
-
-        <div class="status recruiting">
-            모집 중
-        </div>
-
-        <div class="dday" data-deadline="2027-01-05">
-            D-DAY
-        </div>
-
-    </div>
-
-</div>
-
-
-            <h3>
-                신규 아티스트<br>
-                퍼포먼스 안무 제작
-            </h3>
-
-            <p class="project-description">
-                음악 콘셉트에 맞는 창작 안무를 제작할 안무가를 모집합니다.
-            </p>
-
-
-            <div class="project-meta">
-
-                <div class="meta-item">
-                    <span class="meta-label">모집 인원</span>
-                    <span class="meta-value">1명</span>
-                </div>
-
-                <div class="meta-item">
-                    <span class="meta-label">모집 대상</span>
-                    <span class="meta-value">안무가</span>
-                </div>
-
-                <div class="meta-item">
-                    <span class="meta-label">활동 지역</span>
-                    <span class="meta-value">서울</span>
-                </div>
-
-                <div class="meta-item">
-                    <span class="meta-label">모집 마감</span>
-                    <span class="meta-value">2027.01.05</span>
-                </div>
-
-            </div>
-
-
-            <button class="detail-btn" type="button">
-                상세보기 →
-            </button>
-
-        </article>
-
-
-
-        <!-- PROJECT 04 -->
-
-        <article
-            class="project-card"
-            data-category="class"
-            data-region="전주"
-            data-status="recruiting"
-        >
-
-            <div class="card-top">
-
-    <div class="category">
-        CLASS
-    </div>
-
-    <div class="card-status">
-
-        <div class="status recruiting">
-            모집 중
-        </div>
-
-        <div class="dday" data-deadline="2027-01-12">
-            D-DAY
-        </div>
-
-    </div>
-
-</div>
-
-            <h3>
-                청소년 K-POP 댄스<br>
-                클래스 강사 모집
-            </h3>
-
-            <p class="project-description">
-                청소년 대상 댄스 교육 프로그램을 진행할 강사를 모집합니다.
-            </p>
-
-
-            <div class="project-meta">
-
-                <div class="meta-item">
-                    <span class="meta-label">모집 인원</span>
-                    <span class="meta-value">2명</span>
-                </div>
-
-                <div class="meta-item">
-                    <span class="meta-label">모집 대상</span>
-                    <span class="meta-value">댄서 · 강사</span>
-                </div>
-
-                <div class="meta-item">
-                    <span class="meta-label">활동 지역</span>
-                    <span class="meta-value">전주</span>
-                </div>
-
-                <div class="meta-item">
-                    <span class="meta-label">모집 마감</span>
-                    <span class="meta-value">2027.01.12</span>
-                </div>
-
-            </div>
-
-
-            <button class="detail-btn" type="button">
-                상세보기 →
-            </button>
-
-        </article>
-
-
-
-        <!-- PROJECT 05 -->
-
-        <article
-            class="project-card"
-            data-category="advertisement"
-            data-region="부산"
-            data-status="closed"
-        >
-
-            <div class="card-top">
-
-    <div class="category">
-        ADVERTISEMENT
-    </div>
-
-    <div class="card-status">
-
-        <div class="status closed">
-            모집 마감
-        </div>
-
-        <div class="dday" data-deadline="2026-12-10">
-            D-DAY
-        </div>
-
-    </div>
-
-</div>
-
-
-            <h3>
-                스포츠 브랜드<br>
-                캠페인 영상 출연자 모집
-            </h3>
-
-            <p class="project-description">
-                스포츠 브랜드 홍보 영상에 참여할 퍼포먼스 댄서를 모집했던 프로젝트입니다.
-            </p>
-
-
-            <div class="project-meta">
-
-                <div class="meta-item">
-                    <span class="meta-label">모집 인원</span>
-                    <span class="meta-value">6명</span>
-                </div>
-
-                <div class="meta-item">
-                    <span class="meta-label">모집 대상</span>
-                    <span class="meta-value">댄서</span>
-                </div>
-
-                <div class="meta-item">
-                    <span class="meta-label">활동 지역</span>
-                    <span class="meta-value">부산</span>
-                </div>
-
-                <div class="meta-item">
-                    <span class="meta-label">모집 마감</span>
-                    <span class="meta-value">2026.12.10</span>
-                </div>
-
-            </div>
-
-
-            <button class="detail-btn" type="button">
-                상세보기 →
-            </button>
-
-        </article>
-
-
-
-        <!-- PROJECT 06 -->
-
-        <article
-            class="project-card"
-            data-category="performance"
-            data-region="대전"
-            data-status="recruiting"
-        >
-
-           <div class="card-top">
-
-    <div class="category">
-        PERFORMANCE
-    </div>
-
-    <div class="card-status">
-
-        <div class="status recruiting">
-            모집 중
-        </div>
-
-        <div class="dday" data-deadline="2026-12-28">
-            D-DAY
-        </div>
-
-    </div>
-
-</div>
-
-            <h3>
-                겨울 시즌 스트릿댄스<br>
-                공연팀 모집
-            </h3>
-
-            <p class="project-description">
-                겨울 시즌 특별 공연에 참여할 댄서와 안무가를 모집합니다.
-            </p>
-
-
-            <div class="project-meta">
-
-                <div class="meta-item">
-                    <span class="meta-label">모집 인원</span>
-                    <span class="meta-value">8명</span>
-                </div>
-
-                <div class="meta-item">
-                    <span class="meta-label">모집 대상</span>
-                    <span class="meta-value">댄서 · 안무가</span>
-                </div>
-
-                <div class="meta-item">
-                    <span class="meta-label">활동 지역</span>
-                    <span class="meta-value">대전</span>
-                </div>
-
-                <div class="meta-item">
-                    <span class="meta-label">모집 마감</span>
-                    <span class="meta-value">2026.12.28</span>
-                </div>
-
-            </div>
-
-
-            <button class="detail-btn" type="button">
-                상세보기 →
-            </button>
-
-        </article>
-
-
-    </div>
-
-
 
     <!-- EMPTY MESSAGE -->
 
@@ -1640,16 +1466,268 @@ footer {
 
     </div>
 
-
-    <div class="demo-notice">
-        * 현재 표시되는 프로젝트는 화면 구성 확인을 위한 예시 데이터이며 실제 모집 공고가 아닙니다.
-    </div>
-
-
 </section>
 
 </main>
 
+    <!-- =========================
+     PROJECT REGISTER MODAL
+========================= -->
+
+<div class="project-modal" id="projectModal">
+
+    <div class="project-modal-content">
+
+        <button
+            type="button"
+            class="project-modal-close"
+            id="closeProjectModal"
+        >
+            ×
+        </button>
+
+
+        <div class="project-modal-title">
+            REGISTER PROJECT
+        </div>
+
+        <div class="project-modal-sub">
+            새로운 프로젝트 모집 정보를 등록해주세요.
+        </div>
+
+
+        <form id="projectForm">
+
+            <div class="project-form-grid">
+
+
+                <!-- 프로젝트명 -->
+
+                <div class="project-form-group full">
+
+                    <label>
+                        프로젝트명 <span class="project-required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="projectTitle"
+                        placeholder="프로젝트명을 입력해주세요."
+                        maxlength="150"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- 모집 분야 -->
+
+                <div class="project-form-group">
+
+                    <label>
+                        모집 분야 <span class="project-required">*</span>
+                    </label>
+
+                    <select id="projectCategory" required>
+
+                        <option value="">분야 선택</option>
+
+                        <option value="performance">PERFORMANCE</option>
+
+                        <option value="music-video">MUSIC VIDEO</option>
+
+                        <option value="advertisement">ADVERTISEMENT</option>
+
+                        <option value="choreography">CHOREOGRAPHY</option>
+
+                        <option value="class">CLASS</option>
+
+                        <option value="other">OTHER</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- 모집 인원 -->
+
+                <div class="project-form-group">
+
+                    <label>모집 인원</label>
+
+                    <input
+                        type="number"
+                        id="projectRecruitCount"
+                        placeholder="예: 5"
+                        min="1"
+                        max="10000"
+                    >
+
+                </div>
+
+
+                <!-- 프로젝트 소개 -->
+
+                <div class="project-form-group full">
+
+                    <label>
+                        프로젝트 소개 <span class="project-required">*</span>
+                    </label>
+
+                    <textarea
+                        id="projectDescription"
+                        placeholder="프로젝트에 대한 간단한 소개를 작성해주세요."
+                        maxlength="1000"
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- 상세 모집 내용 -->
+
+                <div class="project-form-group full">
+
+                    <label>
+                        상세 모집 내용 <span class="project-required">*</span>
+                    </label>
+
+                    <textarea
+                        id="projectDetail"
+                        placeholder="모집 조건, 활동 내용, 오디션 여부, 페이 등 상세 정보를 작성해주세요."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- 모집 대상 -->
+
+                <div class="project-form-group">
+
+                    <label>
+                        모집 대상 <span class="project-required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="projectTarget"
+                        placeholder="예: 댄서 / 안무가 / 강사"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- 활동 지역 -->
+
+                <div class="project-form-group">
+
+                    <label>
+                        활동 지역 <span class="project-required">*</span>
+                    </label>
+
+                    <select id="projectRegion" required>
+
+                        <option value="">지역 선택</option>
+
+                        <option value="서울">서울</option>
+
+                        <option value="경기">경기</option>
+
+                        <option value="인천">인천</option>
+
+                        <option value="전주">전주</option>
+
+                        <option value="부산">부산</option>
+
+                        <option value="대전">대전</option>
+
+                        <option value="전국">전국</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- 모집 마감일 -->
+
+                <div class="project-form-group">
+
+                    <label>
+                        모집 마감일 <span class="project-required">*</span>
+                    </label>
+
+                    <input
+                        type="date"
+                        id="projectDeadline"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- 프로젝트 진행일 -->
+
+                <div class="project-form-group">
+
+                    <label>프로젝트 진행일</label>
+
+                    <input
+                        type="date"
+                        id="projectDate"
+                    >
+
+                </div>
+
+
+                <!-- 연락처 -->
+
+                <div class="project-form-group full">
+
+                    <label>담당자 연락처</label>
+
+                    <input
+                        type="text"
+                        id="projectContact"
+                        placeholder="전화번호 또는 이메일"
+                        maxlength="200"
+                    >
+
+                </div>
+
+
+                <!-- 참고자료 -->
+
+                <div class="project-form-group full">
+
+                    <label>참고자료 URL</label>
+
+                    <input
+                        type="url"
+                        id="projectReference"
+                        placeholder="https://..."
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="project-submit"
+                id="projectSubmit"
+            >
+                프로젝트 등록하기
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
 
 
 <!-- FOOTER -->
@@ -1672,20 +1750,20 @@ footer {
 
 <script>
 
-
-/* MOBILE MENU */
+/* =========================
+   MOBILE MENU
+========================= */
 
 const menuToggle = document.getElementById("menuToggle");
 
 const mobileNav = document.getElementById("mobileNav");
-
 
 menuToggle.addEventListener("click", function() {
 
     const isOpen =
         menuToggle.getAttribute("aria-expanded") === "true";
 
-    menuToggle.setAttribute("aria-expanded", !isOpen);
+    menuToggle.setAttribute("aria-expanded", String(!isOpen));
 
     mobileNav.classList.toggle("is-open", !isOpen);
 
@@ -1705,28 +1783,447 @@ mobileNav.querySelectorAll("a").forEach(link => {
 });
 
 
-/* SEARCH AND FILTER */
+/* =========================
+   ELEMENTS
+========================= */
 
-const searchInput = document.getElementById("searchInput");
+const projectGrid =
+    document.getElementById("projectGrid");
 
-const searchBtn = document.getElementById("searchBtn");
+const projectCount =
+    document.getElementById("projectCount");
 
-const categoryFilter = document.getElementById("categoryFilter");
+const emptyMessage =
+    document.getElementById("emptyMessage");
 
-const regionFilter = document.getElementById("regionFilter");
+const searchInput =
+    document.getElementById("searchInput");
 
-const statusFilter = document.getElementById("statusFilter");
+const searchBtn =
+    document.getElementById("searchBtn");
 
-const projectCards = document.querySelectorAll(".project-card");
+const categoryFilter =
+    document.getElementById("categoryFilter");
 
-const projectCount = document.getElementById("projectCount");
+const regionFilter =
+    document.getElementById("regionFilter");
 
-const emptyMessage = document.getElementById("emptyMessage");
+const statusFilter =
+    document.getElementById("statusFilter");
 
+
+/* =========================
+   PROJECT DATA
+========================= */
+
+let allProjects = [];
+
+
+const categoryLabels = {
+
+    "performance": "PERFORMANCE",
+
+    "music-video": "MUSIC VIDEO",
+
+    "advertisement": "ADVERTISEMENT",
+
+    "choreography": "CHOREOGRAPHY",
+
+    "class": "CLASS",
+
+    "other": "OTHER"
+
+};
+
+
+/* =========================
+   DATE FUNCTIONS
+========================= */
+
+function getToday() {
+
+    const today = new Date();
+
+    today.setHours(0, 0, 0, 0);
+
+    return today;
+
+}
+
+
+function getDateDifference(dateString) {
+
+    const today = getToday();
+
+    const deadline = new Date(
+        dateString + "T00:00:00"
+    );
+
+    return Math.round(
+        (deadline - today) / 86400000
+    );
+
+}
+
+
+function formatDate(dateString) {
+
+    if (!dateString) return "-";
+
+    return dateString.replaceAll("-", ".");
+
+}
+
+
+/* =========================
+   PROJECT STATUS
+========================= */
+
+function getProjectStatus(deadline) {
+
+    const diff = getDateDifference(deadline);
+
+    if (diff < 0) {
+
+        return {
+            value: "closed",
+            label: "모집 마감"
+        };
+
+    }
+
+    if (diff <= 3) {
+
+        return {
+            value: "urgent",
+            label: "모집 임박"
+        };
+
+    }
+
+    return {
+        value: "recruiting",
+        label: "모집 중"
+    };
+
+}
+
+
+/* =========================
+   CREATE PROJECT CARD
+========================= */
+
+function createProjectCard(project) {
+
+    const card = document.createElement("article");
+
+    card.className = "project-card";
+
+    card.dataset.category = project.category;
+
+    card.dataset.region = project.region;
+
+
+    const status = getProjectStatus(project.deadline);
+
+    card.dataset.status = status.value;
+
+
+    /* CARD TOP */
+
+    const cardTop = document.createElement("div");
+
+    cardTop.className = "card-top";
+
+
+    const category = document.createElement("div");
+
+    category.className = "category";
+
+    category.textContent =
+        categoryLabels[project.category] || "OTHER";
+
+
+    const cardStatus = document.createElement("div");
+
+    cardStatus.className = "card-status";
+
+
+    const statusBadge = document.createElement("div");
+
+    statusBadge.className = "status " + status.value;
+
+    statusBadge.textContent = status.label;
+
+
+    const dday = document.createElement("div");
+
+    dday.className = "dday";
+
+
+    const diff = getDateDifference(project.deadline);
+
+    if (diff < 0) {
+
+        dday.textContent = "마감 종료";
+
+        dday.classList.add("is-expired");
+
+    }
+
+    else if (diff === 0) {
+
+        dday.textContent = "D-DAY";
+
+        dday.classList.add("is-today");
+
+    }
+
+    else {
+
+        dday.textContent = "D-" + diff;
+
+    }
+
+
+    cardStatus.append(statusBadge, dday);
+
+    cardTop.append(category, cardStatus);
+
+
+    /* TITLE */
+
+    const title = document.createElement("h3");
+
+    title.textContent = project.title;
+
+
+    /* DESCRIPTION */
+
+    const description = document.createElement("p");
+
+    description.className = "project-description";
+
+    description.textContent = project.description;
+
+
+    /* META */
+
+    const meta = document.createElement("div");
+
+    meta.className = "project-meta";
+
+
+    function addMeta(label, value) {
+
+        const row = document.createElement("div");
+
+        row.className = "meta-item";
+
+
+        const metaLabel = document.createElement("span");
+
+        metaLabel.className = "meta-label";
+
+        metaLabel.textContent = label;
+
+
+        const metaValue = document.createElement("span");
+
+        metaValue.className = "meta-value";
+
+        metaValue.textContent = value || "-";
+
+
+        row.append(metaLabel, metaValue);
+
+        meta.appendChild(row);
+
+    }
+
+
+    addMeta(
+        "모집 인원",
+        project.recruit_count
+            ? project.recruit_count + "명"
+            : "협의"
+    );
+
+
+    addMeta(
+        "모집 대상",
+        project.target
+    );
+
+
+    addMeta(
+        "활동 지역",
+        project.region
+    );
+
+
+    addMeta(
+        "모집 마감",
+        formatDate(project.deadline)
+    );
+
+
+    if (project.project_date) {
+
+        addMeta(
+            "진행일",
+            formatDate(project.project_date)
+        );
+
+    }
+
+
+    /* DETAIL BUTTON */
+
+    const detailButton = document.createElement("button");
+
+    detailButton.className = "detail-btn";
+
+    detailButton.type = "button";
+
+    detailButton.textContent = "상세보기 →";
+
+
+    detailButton.addEventListener("click", function() {
+
+        alert(
+            "프로젝트 상세 페이지는 다음 단계에서 연결할 예정입니다."
+        );
+
+    });
+
+
+    /* APPEND */
+
+    card.append(
+        cardTop,
+        title,
+        description,
+        meta,
+        detailButton
+    );
+
+
+    return card;
+
+}
+
+
+/* =========================
+   RENDER PROJECTS
+========================= */
+
+function renderProjects() {
+
+    projectGrid.innerHTML = "";
+
+
+    if (allProjects.length === 0) {
+
+        emptyMessage.querySelector("h3").textContent =
+            "등록된 프로젝트가 없습니다.";
+
+        emptyMessage.querySelector("p").textContent =
+            "첫 번째 프로젝트를 등록해보세요.";
+
+        emptyMessage.style.display = "block";
+
+        projectCount.textContent = "TOTAL 00";
+
+        return;
+
+    }
+
+
+    allProjects.forEach(project => {
+
+        projectGrid.appendChild(
+            createProjectCard(project)
+        );
+
+    });
+
+
+    filterProjects();
+
+}
+
+
+/* =========================
+   LOAD PROJECTS FROM DB
+========================= */
+
+async function loadProjects() {
+
+    projectGrid.innerHTML = `
+        <div class="empty-message" style="display:block; grid-column:1/-1;">
+            프로젝트를 불러오는 중입니다.
+        </div>
+    `;
+
+
+    try {
+
+        const response = await fetch("/api/projects", {
+            cache: "no-store"
+        });
+
+
+        if (!response.ok) {
+
+            throw new Error("프로젝트 조회에 실패했습니다.");
+
+        }
+
+
+        const projects = await response.json();
+
+
+        if (!Array.isArray(projects)) {
+
+            throw new Error("잘못된 프로젝트 데이터입니다.");
+
+        }
+
+
+        allProjects = projects;
+
+
+        renderProjects();
+
+
+    } catch (error) {
+
+        console.error("프로젝트 조회 오류:", error);
+
+        projectGrid.innerHTML = "";
+
+        emptyMessage.querySelector("h3").textContent =
+            "프로젝트를 불러오지 못했습니다.";
+
+        emptyMessage.querySelector("p").textContent =
+            "잠시 후 다시 시도해주세요.";
+
+        emptyMessage.style.display = "block";
+
+    }
+
+}
+
+
+/* =========================
+   SEARCH & FILTER
+========================= */
 
 function filterProjects() {
 
-    const keyword = searchInput.value.trim().toLowerCase();
+    const keyword =
+        searchInput.value.trim().toLowerCase();
 
     const category = categoryFilter.value;
 
@@ -1735,46 +2232,41 @@ function filterProjects() {
     const status = statusFilter.value;
 
 
+    const cards =
+        projectGrid.querySelectorAll(".project-card");
+
+
     let visibleCount = 0;
 
 
-    projectCards.forEach(card => {
+    cards.forEach(card => {
 
         const text = card.textContent.toLowerCase();
-
-        const cardCategory = card.dataset.category;
-
-        const cardRegion = card.dataset.region;
-
-        const cardStatus = card.dataset.status;
-
 
         const matchKeyword =
             !keyword || text.includes(keyword);
 
         const matchCategory =
-            !category || cardCategory === category;
+            !category || card.dataset.category === category;
 
         const matchRegion =
-            !region || cardRegion === region;
+            !region || card.dataset.region === region;
 
         const matchStatus =
-            !status || cardStatus === status;
+            !status || card.dataset.status === status;
 
 
-        const isVisible =
+        const visible =
             matchKeyword &&
             matchCategory &&
             matchRegion &&
             matchStatus;
 
 
-        card.style.display = isVisible ? "flex" : "none";
+        card.style.display = visible ? "flex" : "none";
 
 
-        if (isVisible) {
-            visibleCount++;
-        }
+        if (visible) visibleCount++;
 
     });
 
@@ -1783,41 +2275,65 @@ function filterProjects() {
         "TOTAL " + String(visibleCount).padStart(2, "0");
 
 
-    emptyMessage.style.display =
-        visibleCount === 0 ? "block" : "none";
+    if (visibleCount === 0) {
+
+        emptyMessage.querySelector("h3").textContent =
+            allProjects.length === 0
+                ? "등록된 프로젝트가 없습니다."
+                : "검색 결과가 없습니다.";
+
+        emptyMessage.querySelector("p").textContent =
+            allProjects.length === 0
+                ? "첫 번째 프로젝트를 등록해보세요."
+                : "다른 검색어나 조건으로 다시 검색해 보세요.";
+
+        emptyMessage.style.display = "block";
+
+    }
+
+    else {
+
+        emptyMessage.style.display = "none";
+
+    }
 
 }
 
 
-/* SEARCH BUTTON */
+/* SEARCH EVENTS */
 
 searchBtn.addEventListener("click", filterProjects);
 
 
-/* ENTER KEY */
+searchInput.addEventListener("input", filterProjects);
 
-searchInput.addEventListener("keydown", function(e) {
 
-    if (e.key === "Enter") {
+searchInput.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+
         filterProjects();
+
     }
 
 });
 
-
-/* FILTER CHANGE */
 
 categoryFilter.addEventListener("change", filterProjects);
 
 regionFilter.addEventListener("change", filterProjects);
 
 statusFilter.addEventListener("change", filterProjects);
-    
-    /* URL CATEGORY CONNECTION */
 
-const urlParams = new URLSearchParams(window.location.search);
 
-const selectedCategory = urlParams.get("category");
+/* URL CATEGORY CONNECTION */
+
+const urlParams =
+    new URLSearchParams(window.location.search);
+
+const selectedCategory =
+    urlParams.get("category");
+
 
 if (
     selectedCategory &&
@@ -1830,127 +2346,246 @@ if (
 
 }
 
-// 페이지 최초 로딩 시 필터 적용
 
-filterProjects();
+/* =========================
+   PROJECT MODAL
+========================= */
 
-/* D-DAY AUTO CALCULATION */
+const projectModal =
+    document.getElementById("projectModal");
 
-function updateProjectDDay() {
+const projectForm =
+    document.getElementById("projectForm");
 
-    const today = new Date();
+const closeProjectModal =
+    document.getElementById("closeProjectModal");
 
-    today.setHours(0, 0, 0, 0);
-
-    document.querySelectorAll(".dday").forEach(element => {
-
-        const deadline = new Date(
-            element.dataset.deadline + "T00:00:00"
-        );
-
-        const card = element.closest(".project-card");
-
-        const statusBadge = card.querySelector(".status");
-
-        deadline.setHours(0, 0, 0, 0);
-
-        const diff = Math.round(
-            (deadline - today) / (1000 * 60 * 60 * 24)
-        );
-
-        element.classList.remove(
-            "is-today",
-            "is-expired"
-        );
+const projectSubmit =
+    document.getElementById("projectSubmit");
 
 
-        // 이미 모집 마감된 프로젝트
+function registerProject() {
 
-        if (card.dataset.status === "closed") {
+    projectModal.classList.add("is-open");
 
-            element.textContent = "모집 종료";
-
-            element.classList.add("is-expired");
-
-            return;
-
-        }
-
-
-        // 마감일이 지난 프로젝트
-
-        if (diff < 0) {
-
-            element.textContent = "마감 종료";
-
-            element.classList.add("is-expired");
-
-            // 모집 상태도 자동 마감 처리
-
-            card.dataset.status = "closed";
-
-            statusBadge.classList.remove(
-                "recruiting",
-                "urgent"
-            );
-
-            statusBadge.classList.add("closed");
-
-            statusBadge.textContent = "모집 마감";
-
-        }
-
-
-        // 오늘 마감
-
-        else if (diff === 0) {
-
-            element.textContent = "D-DAY";
-
-            element.classList.add("is-today");
-
-        }
-
-
-        // 마감일까지 남은 날짜
-
-        else {
-
-            element.textContent = "D-" + diff;
-
-        }
-
-    });
+    document.body.style.overflow = "hidden";
 
 }
 
 
-// 페이지 로딩 시 실행
+function closeModal() {
 
-updateProjectDDay();
-    
-/* PROJECT DETAIL */
+    projectModal.classList.remove("is-open");
 
-document.querySelectorAll(".detail-btn").forEach(button => {
+    document.body.style.overflow = "";
 
-    button.addEventListener("click", function() {
+}
 
-        alert("프로젝트 상세 페이지는 다음 개발 단계에서 연결할 예정입니다.");
 
-    });
+closeProjectModal.addEventListener("click", closeModal);
+
+
+projectModal.addEventListener("click", function(event) {
+
+    if (event.target === projectModal) {
+
+        closeModal();
+
+    }
 
 });
 
 
-/* PROJECT REGISTER */
+document.addEventListener("keydown", function(event) {
 
-function registerProject() {
+    if (
+        event.key === "Escape" &&
+        projectModal.classList.contains("is-open")
+    ) {
 
-    alert("프로젝트 등록 기능은 모집자 회원 및 로그인 시스템 구축 후 연결할 예정입니다.");
+        closeModal();
 
-}
+    }
+
+});
 
 
+/* =========================
+   DATE INPUT MINIMUM
+========================= */
+
+const todayString = (() => {
+
+    const today = new Date();
+
+    const year = today.getFullYear();
+
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+
+    const day = String(today.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+
+})();
+
+
+document.getElementById("projectDeadline").min = todayString;
+
+document.getElementById("projectDate").min = todayString;
+
+
+/* =========================
+   PROJECT REGISTER API
+========================= */
+
+projectForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+
+    const data = {
+
+        title:
+            document.getElementById("projectTitle").value.trim(),
+
+        category:
+            document.getElementById("projectCategory").value,
+
+        description:
+            document.getElementById("projectDescription").value.trim(),
+
+        detail:
+            document.getElementById("projectDetail").value.trim(),
+
+        recruit_count:
+            document.getElementById("projectRecruitCount").value
+                ? Number(document.getElementById("projectRecruitCount").value)
+                : null,
+
+        target:
+            document.getElementById("projectTarget").value.trim(),
+
+        region:
+            document.getElementById("projectRegion").value,
+
+        deadline:
+            document.getElementById("projectDeadline").value,
+
+        project_date:
+            document.getElementById("projectDate").value || null,
+
+        contact:
+            document.getElementById("projectContact").value.trim(),
+
+        reference_url:
+            document.getElementById("projectReference").value.trim()
+
+    };
+
+
+    /* DATE VALIDATION */
+
+    if (data.deadline < todayString) {
+
+        alert("모집 마감일은 오늘 이후로 설정해주세요.");
+
+        return;
+
+    }
+
+
+    if (
+        data.project_date &&
+        data.project_date < todayString
+    ) {
+
+        alert("프로젝트 진행일을 확인해주세요.");
+
+        return;
+
+    }
+
+
+    /* SUBMIT */
+
+    projectSubmit.disabled = true;
+
+    projectSubmit.textContent = "등록 중입니다...";
+
+
+    try {
+
+        const response = await fetch("/api/projects", {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type": "application/json"
+
+            },
+
+            body: JSON.stringify(data)
+
+        });
+
+
+        const result = await response.json();
+
+
+        if (!response.ok || !result.success) {
+
+            throw new Error(
+                result.error || "프로젝트 등록에 실패했습니다."
+            );
+
+        }
+
+
+        /* CLOSE MODAL */
+
+        closeModal();
+
+
+        /* RESET FORM */
+
+        projectForm.reset();
+
+
+        /* RELOAD PROJECTS */
+
+        await loadProjects();
+
+
+        alert("프로젝트가 성공적으로 등록되었습니다!");
+
+
+    } catch (error) {
+
+        console.error("프로젝트 등록 오류:", error);
+
+        alert(
+            "프로젝트 등록에 실패했습니다.\n\n" +
+            error.message
+        );
+
+    } finally {
+
+        projectSubmit.disabled = false;
+
+        projectSubmit.textContent = "프로젝트 등록하기";
+
+    }
+
+});
+
+
+/* =========================
+   FIRST LOAD
+========================= */
+
+loadProjects();
+    
 </script>
 
 
