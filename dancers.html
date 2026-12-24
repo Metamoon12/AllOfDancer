@@ -1416,6 +1416,129 @@ body {
     }
 
 }
+
+    /* =========================
+   NAVIGATION MENU
+========================= */
+
+/* PC MENU */
+
+.desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.desktop-nav a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.desktop-nav a:hover {
+    color: #ff3c00;
+}
+
+
+/* MOBILE MENU BUTTON */
+
+.menu-toggle {
+    display: none;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid rgba(255,255,255,0.15);
+    background: transparent;
+
+    border-radius: 5px;
+
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    gap: 6px;
+
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+
+    width: 21px;
+    height: 2px;
+
+    background: white;
+
+    transition: 0.3s;
+}
+
+
+/* MOBILE NAV */
+
+.mobile-nav {
+    display: none;
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .desktop-nav {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .mobile-nav {
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+
+        display: none;
+
+        flex-direction: column;
+
+        gap: 0;
+
+        padding: 10px 5% 15px;
+
+        background: rgba(5,5,5,0.97);
+
+        backdrop-filter: blur(15px);
+
+        border-bottom: 1px solid #222;
+    }
+
+    .mobile-nav.is-open {
+        display: flex;
+    }
+
+    .mobile-nav a {
+        padding: 16px 5px;
+
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+
+        color: #ddd;
+
+        text-decoration: none;
+
+        font-size: 14px;
+    }
+
+    .mobile-nav a:hover {
+        color: #ff3c00;
+    }
+
+}
+    
 </style>
 </head>
 
@@ -1427,13 +1550,50 @@ body {
 
 <header>
 
-    <a href="index.html" class="logo" aria-label="AllOfDancer 홈으로 이동">
+    <a href="index.html" class="logo">
         AllOf<span>Dancer</span>
     </a>
 
-    <a href="index.html" class="back">
-        ← BACK TO HOME
-    </a>
+    <!-- PC MENU -->
+
+    <nav class="desktop-nav">
+
+        <a href="index.html#about">ABOUT</a>
+        <a href="dancers.html">DANCERS</a>
+        <a href="index.html#projects">PROJECTS</a>
+        <a href="login.html">LOGIN</a>
+
+    </nav>
+
+
+    <!-- MOBILE MENU BUTTON -->
+
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="메뉴 열기"
+        aria-expanded="false"
+        aria-controls="mobileNav"
+        type="button"
+    >
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+
+    <!-- MOBILE MENU -->
+
+    <nav class="mobile-nav" id="mobileNav">
+
+        <a href="index.html#about">ABOUT</a>
+        <a href="dancers.html">DANCERS</a>
+        <a href="index.html#projects">PROJECTS</a>
+        <a href="login.html">LOGIN</a>
+
+    </nav>
 
 </header>
 
@@ -2855,6 +3015,7 @@ function escapeHTML(text) {
 
     return div.innerHTML;
 
+
 }
 
 
@@ -2866,5 +3027,63 @@ loadProfiles();
 
 </script>
 
+    <!-- MOBILE MENU SCRIPT -->
+
+<script>
+
+const menuToggle = document.getElementById("menuToggle");
+const mobileNav = document.getElementById("mobileNav");
+
+menuToggle.addEventListener("click", function() {
+
+    const isOpen =
+        menuToggle.getAttribute("aria-expanded") === "true";
+
+    menuToggle.setAttribute("aria-expanded", !isOpen);
+
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "메뉴 열기" : "메뉴 닫기"
+    );
+
+    mobileNav.classList.toggle("is-open", !isOpen);
+
+});
+
+
+// 메뉴 클릭 시 자동 닫기
+
+mobileNav.querySelectorAll("a").forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        mobileNav.classList.remove("is-open");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.setAttribute("aria-label", "메뉴 열기");
+
+    });
+
+});
+
+
+// PC 화면 전환 시 모바일 메뉴 닫기
+
+window.addEventListener("resize", function() {
+
+    if (window.innerWidth > 768) {
+
+        mobileNav.classList.remove("is-open");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.setAttribute("aria-label", "메뉴 열기");
+
+    }
+
+});
+
+</script>
 </body>
 </html>
