@@ -6,11 +6,10 @@ export default {
 
     /* =========================
        DANCERS API
+       기존 기능 유지
     ========================= */
 
-    if (
-      url.pathname === "/api/dancers"
-    ) {
+    if (url.pathname === "/api/dancers") {
 
       try {
 
@@ -23,18 +22,14 @@ export default {
               )
               .all();
 
-          return Response.json(
-            results
-          );
+          return Response.json(results);
 
         }
 
 
         if (request.method === "POST") {
 
-          const data =
-            await request.json();
-
+          const data = await request.json();
 
           const result =
             await env.DB
@@ -72,7 +67,6 @@ export default {
               )
               .run();
 
-
           return Response.json({
             success: true,
             id: result.meta.last_row_id
@@ -81,25 +75,274 @@ export default {
         }
 
 
-        return new Response(
-          "Method Not Allowed",
-          {
-            status: 405
+        return new Response("Method Not Allowed", {
+          status: 405
+        });
+
+      } catch (error) {
+
+        return Response.json({
+          success: false,
+          error: error.message
+        }, {
+          status: 500
+        });
+
+      }
+
+    }
+
+
+    /* =========================
+       PROJECTS API
+    ========================= */
+
+    if (url.pathname === "/api/projects") {
+
+      try {
+
+        /* PROJECT LIST */
+
+        if (request.method === "GET") {
+
+          const { results } =
+            await env.DB
+              .prepare(`
+                SELECT *
+                FROM projects
+                ORDER BY id DESC
+              `)
+              .all();
+
+          return Response.json(results);
+
+        }
+
+
+        /* PROJECT REGISTER */
+
+        if (request.method === "POST") {
+
+          const data = await request.json();
+
+          const requiredFields = [
+            "title",
+            "category",
+            "description",
+            "detail",
+            "target",
+            "region",
+            "deadline"
+          ];
+
+          for (const field of requiredFields) {
+
+            if (
+              typeof data[field] !== "string" ||
+              !data[field].trim()
+            ) {
+
+              return Response.json({
+                success: false,
+                error: `${field} 항목을 입력해주세요.`
+              }, {
+                status: 400
+              });
+
+            }
+
           }
-        );
+
+
+          /* 모집 인원 */
+
+          const recruitCount =
+            data.recruit_count
+              ? Number(data.recruit_count)
+              : null;
+
+          if (
+            recruitCount !== null &&
+            (!Number.isInteger(recruitCount) || recruitCount < 1)
+          ) {
+
+            return Response.json({
+              success: false,
+              error: "모집 인원을 올바르게 입력해주세요."
+            }, {
+              status: 400
+            });
+
+          }
+
+
+          /* 날짜 형식 확인 */
+
+          const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+
+          if (!datePattern.test(data.deadline)) {
+
+            return Response.json({
+              success: false,
+              error: "모집 마감일을 확인해주세요."
+            }, {
+              status: 400
+            });
+
+          }
+
+
+          /* DATABASE INSERT */
+
+          const result =
+            await env.DB
+              .prepare(`
+                INSERT INTO projects
+                (
+                  title,
+                  category,
+                  description,
+                  detail,
+                  recruit_count,
+                  target,
+                  region,
+                  deadline,
+                  project_date,
+                  contact,
+                  reference_url
+                )
+
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+              `)
+              .bind(
+
+                data.title.trim(),
+
+                data.category.trim(),
+
+                data.description.trim(),
+
+                data.detail.trim(),
+
+                recruitCount,
+
+                data.target.trim(),
+
+                data.region.trim(),
+
+                data.deadline,
+
+                data.project_date || null,
+
+                data.contact || null,
+
+                data.reference_url || null
+
+              )
+              .run();
+
+
+          return Response.json({
+
+            success: true,
+
+            id: result.meta.last_row_id,
+
+            message: "프로젝트가 등록되었습니다."
+
+          }, {
+            status: 201
+          });
+
+        }
+
+
+        return new Response("Method Not Allowed", {
+          status: 405
+        });
 
 
       } catch (error) {
 
-        return Response.json(
-          {
+        return Response.json({
+
+          success: false,
+
+          error: error.message
+
+        }, {
+          status: 500
+        });
+
+      }
+
+    }
+
+
+    /* =========================
+       PROJECT DETAIL API
+    ========================= */
+
+    const projectMatch =
+      url.pathname.match(/^\/api\/projects\/(\d+)$/);
+
+
+    if (projectMatch) {
+
+      try {
+
+        if (request.method !== "GET") {
+
+          return new Response("Method Not Allowed", {
+            status: 405
+          });
+
+        }
+
+
+        const projectId = Number(projectMatch[1]);
+
+
+        const project =
+          await env.DB
+            .prepare(`
+              SELECT *
+              FROM projects
+              WHERE id = ?
+            `)
+            .bind(projectId)
+            .first();
+
+
+        if (!project) {
+
+          return Response.json({
+
             success: false,
-            error: error.message
-          },
-          {
-            status: 500
-          }
-        );
+
+            error: "프로젝트를 찾을 수 없습니다."
+
+          }, {
+            status: 404
+          });
+
+        }
+
+
+        return Response.json(project);
+
+
+      } catch (error) {
+
+        return Response.json({
+
+          success: false,
+
+          error: error.message
+
+        }, {
+          status: 500
+        });
 
       }
 
@@ -110,9 +353,7 @@ export default {
        WEBSITE
     ========================= */
 
-    return env.ASSETS.fetch(
-      request
-    );
+    return env.ASSETS.fetch(request);
 
   }
 };
