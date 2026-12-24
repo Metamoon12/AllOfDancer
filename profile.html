@@ -701,7 +701,7 @@ const params =
     new URLSearchParams(window.location.search);
 
 const profileId =
-    params.get("id");
+    params.get("slug") || params.get("id");
 
 
 /* =========================
