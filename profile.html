@@ -694,14 +694,11 @@ footer {
 <script>
 
 /* =========================
-   URL에서 ID 가져오기
+   URL에서 ID 또는 SLUG 가져오기
 ========================= */
 
 const params =
-    new URLSearchParams(
-        window.location.search
-    );
-
+    new URLSearchParams(window.location.search);
 
 const profileId =
     params.get("id");
@@ -724,34 +721,20 @@ async function loadProfile() {
         }
 
 
-        const response =
-            await fetch(
-                "/api/dancers"
-            );
+        /* ID 또는 SLUG로 직접 조회 */
+
+        const response = await fetch(
+            `/api/dancers/${encodeURIComponent(profileId)}`,
+            {
+                cache: "no-store"
+            }
+        );
 
 
-        if (!response.ok) {
-
-            throw new Error(
-                "프로필 데이터를 불러오지 못했습니다."
-            );
-
-        }
+        const profile = await response.json();
 
 
-        const profiles =
-            await response.json();
-
-
-        const profile =
-            profiles.find(
-                item =>
-                    String(item.id) ===
-                    String(profileId)
-            );
-
-
-        if (!profile) {
+        if (!response.ok || !profile || profile.success === false) {
 
             showProfileNotFound();
 
@@ -761,14 +744,38 @@ async function loadProfile() {
 
 
         /* =========================
-           이름
+           기존 ID 주소를 SLUG 주소로 변경
+        ========================= */
+
+        if (profile.slug && profileId !== profile.slug) {
+
+            const newUrl = new URL(window.location.href);
+
+            newUrl.searchParams.set("id", profile.slug);
+
+            window.history.replaceState(
+                null,
+                "",
+                newUrl
+            );
+
+        }
+
+
+        /* 페이지 제목 변경 */
+
+        document.title =
+            `${profile.stage_name || "Dancer"} | AllOfDancer`;
+
+
+        /* =========================
+           활동명
         ========================= */
 
         document.getElementById(
             "dancerName"
         ).textContent =
-            profile.stage_name ||
-            "-";
+            profile.stage_name || "-";
 
 
         /* =========================
@@ -778,8 +785,7 @@ async function loadProfile() {
         document.getElementById(
             "realName"
         ).textContent =
-            profile.name ||
-            "-";
+            profile.name || "-";
 
 
         /* =========================
@@ -789,8 +795,7 @@ async function loadProfile() {
         document.getElementById(
             "age"
         ).textContent =
-            profile.age ||
-            "-";
+            profile.age ?? "-";
 
 
         /* =========================
@@ -800,8 +805,7 @@ async function loadProfile() {
         document.getElementById(
             "mainGenre"
         ).textContent =
-            profile.main_genre ||
-            "-";
+            profile.main_genre || "-";
 
 
         /* =========================
@@ -811,8 +815,7 @@ async function loadProfile() {
         document.getElementById(
             "subGenre"
         ).textContent =
-            profile.sub_genre ||
-            "-";
+            profile.sub_genre || "-";
 
 
         /* =========================
@@ -822,8 +825,7 @@ async function loadProfile() {
         document.getElementById(
             "activityLocation"
         ).textContent =
-            profile.available_region ||
-            "-";
+            profile.available_region || "-";
 
 
         /* =========================
@@ -833,8 +835,7 @@ async function loadProfile() {
         document.getElementById(
             "currentLocation"
         ).textContent =
-            profile.residence ||
-            "-";
+            profile.residence || "-";
 
 
         /* =========================
@@ -864,36 +865,72 @@ async function loadProfile() {
         ========================= */
 
         const sns =
-            document.getElementById(
-                "sns"
-            );
+            document.getElementById("sns");
+
+
+        sns.innerHTML = "";
 
 
         if (profile.sns) {
 
-            sns.innerHTML = `
+            const link = document.createElement("a");
 
-                <a
-                    href="${escapeHTML(
-                        profile.sns
-                    )}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="sns-link"
-                >
+            link.href = profile.sns;
 
-                    SNS PROFILE →
+            link.target = "_blank";
 
-                </a>
+            link.rel = "noopener noreferrer";
 
-            `;
+            link.className = "sns-link";
 
-        } else {
+            link.textContent = "SNS PROFILE →";
+
+
+            sns.appendChild(link);
+
+        }
+
+        else {
 
             sns.textContent =
                 "등록된 SNS가 없습니다.";
 
         }
+
+
+        /* =========================
+           프로필 이미지
+        ========================= */
+
+        const profilePhoto =
+            document.getElementById("profilePhoto");
+
+
+        profilePhoto.innerHTML = "";
+
+
+        if (profile.profile_image) {
+
+            const img =
+                document.createElement("img");
+
+            img.src = profile.profile_image;
+
+            img.alt =
+                profile.stage_name || "Dancer Profile";
+
+
+            profilePhoto.appendChild(img);
+
+        }
+
+        else {
+
+            profilePhoto.textContent =
+                "PROFILE IMAGE";
+
+        }
+
 
     } catch (error) {
 
@@ -901,7 +938,6 @@ async function loadProfile() {
             "프로필 불러오기 오류:",
             error
         );
-
 
         showProfileNotFound();
 
@@ -917,16 +953,10 @@ async function loadProfile() {
 function showProfileNotFound() {
 
     const container =
-        document.querySelector(
-            ".profile-container"
-        );
+        document.querySelector(".profile-container");
 
 
-    if (!container) {
-
-        return;
-
-    }
+    if (!container) return;
 
 
     container.innerHTML = `
@@ -950,36 +980,12 @@ function showProfileNotFound() {
 
 
 /* =========================
-   HTML 보안 처리
-========================= */
-
-function escapeHTML(
-    text
-) {
-
-    const div =
-        document.createElement(
-            "div"
-        );
-
-
-    div.textContent =
-        text;
-
-
-    return div.innerHTML;
-
-}
-
-
-/* =========================
    처음 실행
 ========================= */
 
 loadProfile();
 
 </script>
-
 
 </body>
 
