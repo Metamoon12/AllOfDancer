@@ -2621,6 +2621,8 @@ profileForm.addEventListener(
 
                 id:
                     profileId,
+                
+                slug: result.slug,
 
                 name:
                     realName,
@@ -2752,16 +2754,15 @@ function createProfileCard(
         data.main_genre;
 
 
-    profile.dataset.profileId =
-        data.id;
+  profile.dataset.profileId = data.id;
 
+profile.dataset.profileSlug = data.slug || "";
 
-    profile.onclick =
-        function() {
+profile.onclick = function() {
 
-            openProfile(
-                data.id
-            );
+    openProfile(data.slug || data.id);
+
+};
 
         };
 
@@ -2986,18 +2987,13 @@ async function loadProfiles() {
    상세 프로필 이동
 ========================= */
 
-function openProfile(
-    profileId
-) {
+function openProfile(identifier) {
 
     window.location.href =
-        "profile.html?id=" +
-        encodeURIComponent(
-            profileId
-        );
+        "profile.html?slug=" +
+        encodeURIComponent(identifier);
 
 }
-
 
 /* =========================
    HTML 보안 처리
