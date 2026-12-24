@@ -2,7 +2,51 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script>
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
+  function handleInitialScroll() {
+
+    // URL에 이동할 위치가 있는지 확인
+    if (window.location.hash) {
+
+      const target = document.getElementById(
+        decodeURIComponent(window.location.hash.substring(1))
+      );
+
+      if (target) {
+
+        requestAnimationFrame(function() {
+
+          requestAnimationFrame(function() {
+
+            target.scrollIntoView({
+              behavior: 'auto',
+              block: 'start'
+            });
+
+          });
+
+        });
+
+      }
+
+    } else {
+
+      // 별도 위치 지정이 없으면 최상단으로 이동
+      window.scrollTo(0, 0);
+
+    }
+
+  }
+
+  window.addEventListener('pageshow', handleInitialScroll);
+  window.addEventListener('load', handleInitialScroll);
+</script>
+    
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
@@ -1166,7 +1210,212 @@ html, body {
     }
 
 }
-    
+
+    /* =================================
+   FINAL MOBILE OPTIMIZATION
+================================= */
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+@media (max-width: 600px) {
+
+    /* HEADER */
+
+    header {
+        height: 65px;
+        width: 100%;
+        padding: 0 5%;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 20px;
+        white-space: nowrap;
+    }
+
+    .back {
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        width: 100%;
+        padding: 140px 6% 70px;
+        overflow: hidden;
+    }
+
+    .hero h1 {
+        max-width: 100%;
+        font-size: clamp(42px, 12vw, 70px);
+    }
+
+
+    /* GENRE */
+
+    .genre-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .genre {
+        min-width: 0;
+        padding: 22px 14px;
+    }
+
+
+    /* PROFILE GRID */
+
+    .profile-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+    }
+
+    .profile {
+        min-width: 0;
+    }
+
+    .profile-image {
+        width: 100%;
+        aspect-ratio: 1 / 1.15;
+    }
+
+    .profile-info {
+        min-width: 0;
+        padding: 10px 7px;
+    }
+
+    .profile-info h3 {
+        font-size: 13px;
+    }
+
+    .profile-real-name {
+        font-size: 10px;
+    }
+
+    .profile-age {
+        font-size: 10px;
+    }
+
+    .profile-genre {
+        font-size: 9px;
+        letter-spacing: 0;
+    }
+
+    .profile-subgenre,
+    .profile-location {
+        font-size: 9px;
+        letter-spacing: 0;
+        line-height: 1.5;
+    }
+
+    .profile-info > div {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+
+    /* REGISTER */
+
+    .register {
+        width: 100%;
+        min-width: 0;
+        padding: 25px 20px;
+        gap: 20px;
+    }
+
+    .register-text {
+        min-width: 0;
+    }
+
+    .register-text p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .register-button {
+        width: 100%;
+        max-width: 100%;
+        text-align: center;
+    }
+
+
+    /* MODAL */
+
+    .modal {
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+
+        padding: 16px 10px;
+
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+
+        padding: 30px 18px;
+
+        margin: 0 auto;
+    }
+
+    .form-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .form-group,
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .upload-box {
+        width: 100%;
+        padding: 20px 12px;
+    }
+
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+    .profile-grid {
+        gap: 8px;
+    }
+
+    .profile-info {
+        padding: 8px 5px;
+    }
+
+    .profile-info h3 {
+        font-size: 12px;
+    }
+
+    .profile-real-name,
+    .profile-age {
+        font-size: 9px;
+    }
+
+}
 </style>
 </head>
 
