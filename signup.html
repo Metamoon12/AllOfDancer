@@ -1502,24 +1502,19 @@ function showSignupForm(role) {
 
 // 회원가입 제출
 
-signupForm.addEventListener("submit", function(e) {
+signupForm.addEventListener("submit", async function(e) {
 
     e.preventDefault();
 
     if (!selectedRole) {
-
         alert("회원 유형을 선택해 주세요.");
-
         return;
-
     }
-
 
     const password = document.getElementById("password").value;
 
     const passwordConfirm =
         document.getElementById("passwordConfirm").value;
-
 
     if (password !== passwordConfirm) {
 
@@ -1528,17 +1523,73 @@ signupForm.addEventListener("submit", function(e) {
         document.getElementById("passwordConfirm").focus();
 
         return;
+    }
+
+    // 폼 데이터 가져오기
+
+    const formData = new FormData(signupForm);
+
+    const data = Object.fromEntries(formData.entries());
+
+    // 서버에 필요 없는 데이터 제거
+
+    delete data.passwordConfirm;
+    delete data.terms;
+    delete data.marketing;
+
+    // 회원 유형 추가
+
+    data.member_type = selectedRole;
+
+    const submitButton =
+        signupForm.querySelector(".signup-button");
+
+    submitButton.disabled = true;
+
+    submitButton.textContent = "PROCESSING...";
+
+    try {
+
+        const response = await fetch("/api/auth/signup", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(data)
+
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+
+            throw new Error(
+                result.error || "회원가입에 실패했습니다."
+            );
+
+        }
+
+        alert("회원가입이 완료되었습니다!");
+
+        window.location.href = "login.html";
+
+    } catch (error) {
+
+        alert(error.message);
+
+    } finally {
+
+        submitButton.disabled = false;
+
+        submitButton.textContent = "CREATE ACCOUNT";
 
     }
 
-
-    alert(
-        "회원가입 화면 제작이 완료된 상태입니다.\n\n" +
-        "실제 회원가입 및 계정 저장 기능은 추후 연결할 예정입니다."
-    );
-
 });
-
+    
 </script>
 
 
