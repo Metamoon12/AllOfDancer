@@ -952,8 +952,9 @@ if (url.pathname === "/api/auth/signup") {
 
     }
 
-    console.error("SIGNUP ERROR:", error);
-
+   console.error("SIGNUP ERROR MESSAGE:", error?.message || String(error));
+   console.error("SIGNUP ERROR STACK:", error?.stack || "NO STACK");
+    
     return Response.json({
 
       success: false,
