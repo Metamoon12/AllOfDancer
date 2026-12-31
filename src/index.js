@@ -830,7 +830,7 @@ if (url.pathname === "/api/auth/signup") {
         {
           name: "PBKDF2",
           salt: salt,
-          iterations: 600000,
+          iterations: 100000,
           hash: "SHA-256"
         },
         passwordKey,
@@ -845,7 +845,7 @@ if (url.pathname === "/api/auth/signup") {
 
 
     const passwordHash =
-      "pbkdf2_sha256$600000$" +
+      "pbkdf2_sha256$100000$" +
       toBase64(salt) +
       "$" +
       toBase64(new Uint8Array(derivedBits));
